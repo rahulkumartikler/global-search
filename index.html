@@ -1,2548 +1,2130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Compliance Assistant – Tikler</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Roboto+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    /* ==========================================================================
-       1. TIKLER DESIGN SYSTEM TOKENS & NEW-GLOBAL-V2 INTEGRATION
-       ========================================================================== */
-    :root {
-      --primary: #2f4bff;
-      --primary-hover: #1d4ed8;
-      --primary-active: #001bcc;
-      --primary-focus: #0022ff;
-      --primary-light: #eff6ff;
-      --primary-subtle: #f5f6ff;
-      --primary-border: #dbeafe;
-      --Main: #2f4bff;
-      --blue-700: #1d4ed8;
-      --blue-500: #3b82f6;
-
-      --white: #ffffff;
-      --slate-50: #f8fafc;
-      --slate-100: #f1f5f9;
-      --slate-200: #e2e8f0;
-      --slate-300: #cbd5e1;
-      --slate-400: #90a1b9;
-      --slate-500: #64748b;
-      --slate-600: #475569;
-      --slate-700: #334155;
-      --slate-800: #1e293b;
-      --slate-900: #0f172a;
-      --slate-950: #020618;
-
-      /* Status Tokens */
-      --ok-bg: #ecfdf5;
-      --ok-text: #059669;
-      --ok-border: #a7f3d0;
-      --warn-bg: #fffbeb;
-      --warn-text: #d97706;
-      --warn-border: #fde68a;
-      --bad-bg: #fef2f2;
-      --bad-text: #ef4444;
-      --bad-border: #fecaca;
-      --info-bg: #eff6ff;
-      --info-text: #2f4bff;
-      --info-border: #dbeafe;
-      --pur-bg: #f5f3ff;
-      --pur-text: #7c3aed;
-      --pur-border: #ede9fe;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    body {
-      font-family: "Roboto", "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: var(--slate-50);
-      color: var(--slate-700);
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-    }
-
-    button, input, textarea {
-      font: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    :focus-visible {
-      outline: 0;
-      box-shadow: 0 0 0 3px rgba(47, 75, 255, 0.2);
-    }
-
-    /* ==========================================================================
-       2. EXACT RULES FROM src/styles/global/new-global-v2.scss
-       ========================================================================== */
-    .new-design-v2 {
-      font-family: "Roboto", "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
-    }
-
-    .new-design-v2 .primary-heading,
-    .primary-heading {
-      color: var(--slate-950, #020618);
-      font-size: 20px;
-      font-style: normal;
-      font-weight: 510;
-      line-height: normal;
-    }
-
-    .new-design-v2 .primary-input-label,
-    .primary-input-label {
-      color: var(--slate-400, #90a1b9);
-      font-size: 14px;
-      font-style: normal;
-      font-weight: 510;
-      line-height: normal;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .new-design-v2 .primary-textbox,
-    .primary-textbox {
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-      min-height: 49px !important;
-      border-radius: 8px !important;
-      border: 1px solid #e2e8f0 !important;
-      background: #f8fafc !important;
-      padding: 0.375rem 0.75rem !important;
-      font-size: 1rem !important;
-      color: #1f2937 !important;
-      outline: none !important;
-      transition:
-        border-color 0.2s ease-in-out,
-        box-shadow 0.2s ease-in-out,
-        background-color 0.2s ease-in-out !important;
-    }
-
-    .new-design-v2 .primary-textbox::placeholder,
-    .primary-textbox::placeholder {
-      color: #94a3b8 !important;
-      opacity: 1 !important;
-    }
-
-    .new-design-v2 .primary-textbox:hover:not(:disabled),
-    .primary-textbox:hover:not(:disabled) {
-      border-color: #80bdff !important;
-    }
-
-    .new-design-v2 .primary-textbox:focus,
-    .primary-textbox:focus {
-      box-shadow: rgb(38, 132, 255) 0px 0px 0px 1px !important;
-      border-color: #80bdff !important;
-      background: #ffffff !important;
-    }
-
-    .new-design-v2 .primary-textbox:disabled,
-    .primary-textbox:disabled {
-      background-color: #e2e8f0 !important;
-      cursor: not-allowed !important;
-      opacity: 0.6 !important;
-    }
-
-    .new-design-v2 .primary-textbox--error,
-    .primary-textbox--error {
-      border-color: #ef4444 !important;
-    }
-
-    .new-design-v2 .primary-textbox--error:focus,
-    .primary-textbox--error:focus {
-      box-shadow: rgb(239, 68, 68) 0px 0px 0px 1px !important;
-      border-color: #ef4444 !important;
-    }
-
-    .input-error {
-      margin-top: 0.25rem !important;
-      font-size: 0.75rem !important;
-      color: #ef4444 !important;
-    }
-
-    /* Textarea with same look & feel as primary-textbox */
-    .new-design-v2 .primary-textarea,
-    .primary-textarea {
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-      min-height: 120px !important;
-      border-radius: 8px !important;
-      border: 1px solid #e2e8f0 !important;
-      background: #f8fafc !important;
-      padding: 0.5rem 0.75rem !important;
-      font-size: 1rem !important;
-      color: #1f2937 !important;
-      outline: none !important;
-      transition:
-        border-color 0.2s ease-in-out,
-        box-shadow 0.2s ease-in-out,
-        background-color 0.2s ease-in-out !important;
-      resize: vertical !important;
-      line-height: 1.5 !important;
-    }
-
-    .new-design-v2 .primary-textarea::placeholder,
-    .primary-textarea::placeholder {
-      color: #94a3b8 !important;
-      opacity: 1 !important;
-    }
-
-    .new-design-v2 .primary-textarea:hover:not(:disabled),
-    .primary-textarea:hover:not(:disabled) {
-      border-color: #80bdff !important;
-    }
-
-    .new-design-v2 .primary-textarea:focus,
-    .primary-textarea:focus {
-      box-shadow: rgb(38, 132, 255) 0px 0px 0px 1px !important;
-      border-color: #80bdff !important;
-      background: #ffffff !important;
-    }
-
-    .new-design-v2 .primary-textarea:disabled,
-    .primary-textarea:disabled {
-      background-color: #e2e8f0 !important;
-      cursor: not-allowed !important;
-      opacity: 0.6 !important;
-    }
-
-    .new-design-v2 .primary-textarea--error,
-    .primary-textarea--error {
-      border-color: #ef4444 !important;
-    }
-
-    .new-design-v2 .primary-textarea--error:focus,
-    .primary-textarea--error:focus {
-      box-shadow: rgb(239, 68, 68) 0px 0px 0px 1px !important;
-      border-color: #ef4444 !important;
-    }
-
-    @media (hover: none) and (pointer: coarse) {
-      .new-design-v2 .primary-textbox,
-      .new-design-v2 .primary-textarea,
-      .primary-textbox,
-      .primary-textarea {
-        transition: none !important;
-      }
-    }
-
-    .new-design-v2 .secondary-button,
-    .secondary-button,
-    .sb {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      padding: 12px 28px !important;
-      border-radius: 32px !important;
-      border: 1px solid var(--slate-200, #e2e8f0) !important;
-      background-color: var(--white, #ffffff) !important;
-      color: var(--slate-700, #334155) !important;
-      font-size: 14px !important;
-      font-weight: 500 !important;
-      font-family: "Roboto", "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
-      text-decoration: none !important;
-      cursor: pointer !important;
-      transition: all 0.2s ease !important;
-      min-height: 41px !important;
-      outline: none !important;
-    }
-
-    .new-design-v2 .secondary-button:hover:not(:disabled),
-    .secondary-button:hover:not(:disabled),
-    .sb:hover:not(:disabled) {
-      background-color: var(--slate-50, #f8fafc) !important;
-      border-color: var(--slate-300, #cad5e2) !important;
-      color: var(--slate-800, #1e293b) !important;
-    }
-
-    .new-design-v2 .secondary-button:focus,
-    .secondary-button:focus,
-    .sb:focus {
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
-      border-color: var(--blue-500, #3b82f6) !important;
-    }
-
-    .new-design-v2 .secondary-button:active,
-    .secondary-button:active,
-    .sb:active {
-      transform: translateY(1px) !important;
-    }
-
-    .new-design-v2 .secondary-button:disabled,
-    .secondary-button:disabled,
-    .sb:disabled {
-      cursor: not-allowed !important;
-      opacity: 0.5 !important;
-      background-color: var(--slate-100, #f1f5f9) !important;
-      color: var(--slate-400, #94a3b8) !important;
-      border-color: var(--slate-200, #e2e8f0) !important;
-    }
-
-    .secondary-button--small, .sb--small {
-      padding: 8px 20px !important;
-      font-size: 13px !important;
-      min-width: 100px !important;
-    }
-
-    .secondary-button--large {
-      padding: 16px 32px !important;
-      font-size: 16px !important;
-      min-width: 140px !important;
-    }
-
-    .new-design-v2 .primary-button,
-    .primary-button,
-    .pb {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      padding: 12px 20px !important;
-      border-radius: 32px !important;
-      border: none !important;
-      background: var(--Main, #2f4bff) !important;
-      color: white !important;
-      font-size: 14px !important;
-      font-weight: 500 !important;
-      font-family: "Roboto", "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
-      text-decoration: none !important;
-      cursor: pointer !important;
-      transition: all 0.2s ease !important;
-      min-height: 41px !important;
-      outline: none !important;
-      gap: 10px !important;
-    }
-
-    .new-design-v2 .primary-button:hover:not(:disabled),
-    .primary-button:hover:not(:disabled),
-    .pb:hover:not(:disabled) {
-      background: var(--blue-700, #1d4ed8) !important;
-      box-shadow: 0 4px 12px rgba(47, 75, 255, 0.3) !important;
-    }
-
-    .new-design-v2 .primary-button:focus,
-    .primary-button:focus,
-    .pb:focus {
-      box-shadow: 0 0 0 3px rgba(47, 75, 255, 0.2) !important;
-      outline: none !important;
-    }
-
-    .new-design-v2 .primary-button:active,
-    .primary-button:active,
-    .pb:active {
-      transform: translateY(0px) !important;
-      box-shadow: 0 2px 8px rgba(47, 75, 255, 0.4) !important;
-    }
-
-    .new-design-v2 .primary-button:disabled,
-    .primary-button:disabled,
-    .pb:disabled {
-      cursor: not-allowed !important;
-      opacity: 0.32 !important;
-      color: var(--white, #fff) !important;
-      transform: none !important;
-      box-shadow: none !important;
-    }
-
-    .primary-button--small, .pb--small {
-      padding: 8px 20px !important;
-      font-size: 13px !important;
-      min-width: 100px !important;
-      min-height: 37px !important;
-    }
-
-    .primary-button--large {
-      padding: 16px 32px !important;
-      font-size: 16px !important;
-      min-width: 140px !important;
-      min-height: 49px !important;
-    }
-
-    /* ==========================================================================
-       3. TIKLER AUTHENTIC GLOBAL NAVIGATION BAR
-       ========================================================================== */
-    .tikler-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      width: 100%;
-      height: 60px;
-      background-color: var(--white);
-      box-shadow: 0 4px 8px 0 rgba(60, 64, 73, 0.08), 0 0 1px 0 rgba(60, 64, 73, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 32px;
-      border-bottom: 1px solid var(--slate-200);
-    }
-
-    .tikler-header__left {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      height: 100%;
-    }
-
-    .tikler-logo-link {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-
-    .tikler-logo-svg {
-      width: 96px;
-      height: 34px;
-      display: block;
-    }
-
-    .tikler-nav {
-      display: flex;
-      align-items: center;
-      height: 100%;
-      overflow-x: auto;
-    }
-
-    .tikler-nav-link {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      height: 60px;
-      padding: 0 16px;
-      margin: 0 2px;
-      text-decoration: none;
-      color: #727178;
-      font-size: 14px;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: color 0.15s ease, background-color 0.15s ease;
-      border-bottom: 2px solid transparent;
-    }
-
-    .tikler-nav-link:hover {
-      color: var(--primary);
-      background-color: var(--primary-subtle);
-    }
-
-    .tikler-nav-link.selected {
-      color: var(--primary);
-      font-weight: 600;
-      border-bottom: 2px solid var(--primary);
-    }
-
-    .tikler-header__right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      position: relative;
-    }
-
-    .tikler-icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 0;
-      background: none;
-      color: #727178;
-      display: grid;
-      place-items: center;
-      transition: all 0.2s ease;
-      position: relative;
-    }
-
-    .tikler-icon-btn:hover {
-      background: var(--slate-100);
-      color: var(--slate-900);
-    }
-
-    .tikler-notif-dot {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 8px;
-      height: 8px;
-      background: var(--bad-text);
-      border-radius: 50%;
-      border: 1.5px solid var(--white);
-    }
-
-    .tikler-avatar-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 13px;
-      border: 1px solid var(--primary-border);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      margin-left: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .tikler-avatar-btn:hover {
-      box-shadow: 0 0 0 3px rgba(47, 75, 255, 0.15);
-    }
-
-    /* User Profile Dropdown Menu */
-    .user-profile-menu {
-      position: absolute;
-      top: calc(100% + 12px);
-      right: 0;
-      width: 240px;
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
-      z-index: 1050;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-      animation: fadeIn 0.15s ease-out;
-    }
-
-    .user-profile-menu.show {
-      display: flex;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .user-profile-menu__header {
-      padding: 14px 16px;
-      background: var(--slate-50);
-      border-bottom: 1px solid var(--slate-200);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .user-profile-menu__name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--slate-950);
-    }
-
-    .user-profile-menu__role {
-      font-size: 12px;
-      color: var(--slate-500);
-      font-weight: 500;
-    }
-
-    .user-profile-menu__email {
-      font-size: 12px;
-      color: var(--slate-400);
-    }
-
-    .user-profile-menu__item {
-      padding: 12px 16px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--slate-700);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: background 0.15s ease;
-    }
-
-    .user-profile-menu__item:hover {
-      background: var(--primary-subtle);
-      color: var(--primary);
-    }
-
-    .user-profile-menu__divider {
-      height: 1px;
-      background: var(--slate-200);
-      margin: 4px 0;
-    }
-
-    .user-profile-menu__item.logout {
-      color: var(--bad-text);
-    }
-
-    .user-profile-menu__item.logout:hover {
-      background: var(--bad-bg);
-      color: var(--bad-text);
-    }
-
-    /* ==========================================================================
-       4. PAGE SHELL & TYPOGRAPHY
-       ========================================================================== */
-    .page {
-      padding: 28px 32px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      max-width: 1520px;
-      margin: 0 auto;
-    }
-
-    .crumb {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--slate-700);
-      font-weight: 500;
-      font-size: 14px;
-    }
-
-    .crumb a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .crumb a:hover {
-      color: var(--primary);
-    }
-
-    .crumb b {
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    .crumb-sep {
-      color: var(--slate-400);
-      font-size: 15px;
-    }
-
-    .back {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      border: 1px solid var(--slate-200);
-      background: var(--white);
-      display: grid;
-      place-items: center;
-      transition: all 0.2s ease;
-      color: var(--slate-700);
-    }
-
-    .back:hover {
-      background: var(--slate-50);
-      border-color: var(--slate-300);
-      color: var(--slate-950);
-    }
-
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
-
-    .head h1 {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--slate-950);
-    }
-
-    .head p {
-      max-width: 680px;
-      font-size: 14px;
-      color: var(--slate-600);
-      line-height: 1.5;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 16px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-
-    .ch {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--slate-200);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    h2 {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--slate-950);
-    }
-
-    .sub {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--slate-500);
-      margin-top: 3px;
-    }
-
-    /* Tabs Contract */
-    .tabs {
-      display: inline-flex;
-      gap: 4px;
-      padding: 4px;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-radius: 32px;
-    }
-
-    .tabs button {
-      border: 1px solid transparent;
-      background: none;
-      border-radius: 32px;
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--slate-500);
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .tabs button:hover {
-      color: var(--slate-950);
-    }
-
-    .tabs button.on,
-    .tabs button[aria-selected="true"] {
-      background: var(--white);
-      color: var(--slate-950);
-      border-color: var(--slate-300);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
-    }
-
-    /* ==========================================================================
-       5. 3-COLUMN CASCADING PICKER + RIGHT SETUP PANEL
-       ========================================================================== */
-    .grid, .rg {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 440px;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      min-width: 0;
-    }
-
-    .cols {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .col {
-      border-right: 1px solid var(--slate-200);
-      display: flex;
-      flex-direction: column;
-      min-height: 520px;
-      min-width: 0;
-    }
-
-    .col:last-child {
-      border-right: 0;
-    }
-
-    .col-h {
-      padding: 16px 16px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .col-h-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--slate-600);
-    }
-
-    .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-family: "Roboto Mono", monospace;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-grid;
-      place-items: center;
-    }
-
-    /* Search Box built with primary-textbox design */
-    .srch-wrapper {
-      margin: 0 16px 12px;
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .srch-icon {
-      position: absolute;
-      left: 14px;
-      color: var(--slate-400);
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-    }
-
-    .srch-input {
-      padding-left: 40px !important;
-      min-height: 44px !important;
-      font-size: 14px !important;
-    }
-
-    .list {
-      padding: 0 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      overflow-y: auto;
-      max-height: 450px;
-    }
-
-    .it {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      min-height: 64px;
-      padding: 12px 14px;
-      border: 1px solid transparent;
-      border-radius: 12px;
-      background: none;
-      text-align: left;
-      transition: all 0.2s ease;
-    }
-
-    .it:hover {
-      background: var(--slate-50);
-      border-color: var(--slate-200);
-    }
-
-    .it[aria-pressed="true"] {
-      background: var(--primary-subtle);
-      border-color: var(--primary);
-      box-shadow: 0 1px 4px rgba(47, 75, 255, 0.08);
-    }
-
-    .ic {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: var(--slate-100);
-      color: var(--slate-500);
-      display: grid;
-      place-items: center;
-      flex: none;
-    }
-
-    .it[aria-pressed="true"] .ic {
-      background: var(--primary);
-      color: var(--white);
-    }
-
-    .tx {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .nm {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--slate-800);
-      line-height: 1.35;
-      word-break: break-word;
-    }
-
-    .mt {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--slate-500);
-    }
-
-    .it[aria-pressed="true"] .nm {
-      color: var(--primary);
-    }
-
-    .ck {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      flex: none;
-    }
-
-    .empty {
-      margin: auto;
-      text-align: center;
-      color: var(--slate-500);
-      padding: 44px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .empty-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--slate-700);
-    }
-
-    /* Badges */
-    .bd {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border-radius: 32px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 5px 10px;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .ok { background: var(--ok-bg); color: var(--ok-text); }
-    .warn { background: var(--warn-bg); color: var(--warn-text); }
-    .bad { background: var(--bad-bg); color: var(--bad-text); }
-    .info { background: var(--info-bg); color: var(--info-text); }
-    .neu { background: var(--slate-100); color: var(--slate-600); }
-    .pur { background: var(--pur-bg); color: var(--pur-text); border: 1px solid var(--pur-border); }
-
-    .lk {
-      background: none;
-      border: 0;
-      color: var(--primary);
-      font-weight: 600;
-      font-size: 13px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .lk:hover {
-      background: var(--primary-subtle);
-    }
-
-    /* ==========================================================================
-       6. RIGHT-HAND REVIEW SETUP PANEL
-       ========================================================================== */
-    .setup {
-      position: sticky;
-      top: 80px;
-    }
-
-    .sp-b {
-      padding: 20px 24px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .doc-summary {
-      background: var(--primary-subtle);
-      border: 1px solid var(--primary-border);
-      border-left: 4px solid var(--primary);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .doc-summary .nm {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--slate-950);
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .field-block {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      position: relative;
-    }
-
-    .field-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .dropdown-trigger {
-      width: 100%;
-      min-height: 49px;
-      padding: 8px 16px;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-
-    .dropdown-trigger:hover {
-      border-color: #80bdff;
-      background: var(--white);
-    }
-
-    .dropdown-trigger[aria-expanded="true"] {
-      background: var(--white);
-      border-color: #80bdff;
-      box-shadow: 0 0 0 2px rgba(38, 132, 255, 0.2);
-    }
-
-    .dropdown-trigger__text {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .dropdown-trigger__main {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--slate-800);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .dropdown-trigger__count {
-      background: var(--primary-light);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-      border-radius: 32px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .dropdown-trigger__count.is-zero {
-      background: var(--bad-bg);
-      color: var(--bad-text);
-      border-color: var(--bad-border);
-    }
-
-    .dropdown-chevron {
-      color: var(--slate-500);
-      display: grid;
-      place-items: center;
-      transition: transform 0.2s ease;
-    }
-
-    .dropdown-trigger[aria-expanded="true"] .dropdown-chevron {
-      transform: rotate(180deg);
-      color: var(--primary);
-    }
-
-    .dropdown-menu {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      right: 0;
-      z-index: 100;
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .dropdown-menu__top {
-      padding: 10px 16px;
-      background: var(--slate-50);
-      border-bottom: 1px solid var(--slate-200);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--slate-600);
-    }
-
-    .dropdown-menu__list {
-      max-height: 240px;
-      overflow-y: auto;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .dropdown-option {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--slate-800);
-      cursor: pointer;
-      user-select: none;
-      transition: background-color 0.15s ease;
-    }
-
-    .dropdown-option:hover {
-      background: var(--slate-50);
-    }
-
-    .dropdown-option input[type="checkbox"] {
-      accent-color: var(--primary);
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-      flex: none;
-    }
-
-    .dropdown-menu__footer {
-      padding: 8px 16px;
-      border-top: 1px solid var(--slate-200);
-      background: var(--white);
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .checklist-card {
-      border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      padding: 16px;
-      background: var(--slate-50);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .checklist-card.has-cl {
-      background: var(--pur-bg);
-      border-color: var(--pur-border);
-    }
-
-    .checklist-checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--slate-900);
-      padding-top: 4px;
-    }
-
-    .checklist-checkbox-row input[type="checkbox"] {
-      accent-color: var(--primary);
-      width: 20px;
-      height: 20px;
-      margin-top: 1px;
-      cursor: pointer;
-      flex: none;
-    }
-
-    .scope-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .scope-chip {
-      background: var(--primary-light);
-      border: 1px solid var(--primary-border);
-      color: var(--primary);
-      border-radius: 32px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* ==========================================================================
-       7. STICKY BOTTOM ACTION BAR (WHITE CARD SURFACE + MONOSPACE COUNTERS)
-       ========================================================================== */
-    .bar {
-      position: sticky;
-      bottom: 16px;
-      z-index: 20;
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(47, 75, 255, 0.08);
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .bar-left {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      min-width: 0;
-      flex-wrap: wrap;
-    }
-
-    .bar-counter {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .bar-counter strong {
-      font: 700 26px "Roboto Mono", monospace;
-      color: var(--primary);
-    }
-
-    .bar-counter span {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--slate-600);
-      text-transform: uppercase;
-    }
-
-    .bar .sm {
-      font-size: 13.5px;
-      color: var(--slate-600);
-      min-width: 0;
-    }
-
-    .bar .sm b {
-      color: var(--slate-950);
-      font-size: 14px;
-    }
-
-    .acts {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    /* ==========================================================================
-       8. REVIEWING, RESULTS & ERROR VIEWS
-       ========================================================================== */
-    .run {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 48px 32px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .sp {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 3px solid rgba(47, 75, 255, 0.2);
-      border-top-color: var(--primary);
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .track {
-      width: 100%;
-      height: 8px;
-      background: var(--slate-100);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 12px 0;
-    }
-
-    .track i {
-      display: block;
-      height: 100%;
-      background: var(--primary);
-      transition: width 0.3s ease;
-    }
-
-    .steps {
-      list-style: none;
-      padding: 0;
-      width: 100%;
-      max-width: 360px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      color: var(--slate-400);
-      font-size: 14px;
-    }
-
-    .steps li {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .steps .done {
-      color: var(--ok-text);
-      font-weight: 500;
-    }
-
-    .steps .act {
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .stat {
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .stat strong {
-      font: 700 28px "Roboto Mono", ui-monospace, monospace;
-    }
-
-    .fr {
-      display: grid;
-      grid-template-columns: 160px minmax(0, 1fr) 150px;
-      gap: 16px;
-      align-items: center;
-      padding: 16px 24px;
-      min-height: 64px;
-      border-top: 1px solid var(--slate-200);
-    }
-
-    .fr.h {
-      min-height: 48px;
-      padding: 12px 24px;
-      border-top: 0;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--slate-400);
-    }
-
-    .ref {
-      justify-self: start;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-radius: 32px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--slate-700);
-    }
-
-    .mi {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 24px;
-      border-top: 1px solid var(--slate-200);
-    }
-
-    .mi .tx {
-      flex: 1;
-    }
-
-    .wi {
-      color: var(--warn-text);
-      display: grid;
-    }
-
-    .srcs {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .srcs .ref {
-      background: var(--white);
-      border-color: var(--slate-200);
-      color: var(--slate-800);
-      padding: 8px 16px;
-    }
-
-    .chat {
-      position: sticky;
-      top: 80px;
-      display: flex;
-      flex-direction: column;
-      max-height: calc(100vh - 100px);
-    }
-
-    .msgs {
-      padding: 16px 24px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-height: 180px;
-    }
-
-    .m {
-      max-width: 90%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      line-height: 1.5;
-    }
-
-    .m.u {
-      align-self: flex-end;
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--white);
-    }
-
-    .cmp {
-      border-top: 1px solid var(--slate-200);
-      padding: 16px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cmp-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .q-chip {
-      border: 1px solid var(--slate-200);
-      background: var(--slate-50);
-      color: var(--slate-800);
-      border-radius: 32px;
-      padding: 8px 12px;
-      font-size: 12.5px;
-      font-weight: 500;
-      text-align: left;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-
-    .q-chip:hover {
-      background: var(--primary-light);
-      border-color: var(--primary-border);
-      color: var(--primary);
-    }
-
-    .rb {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 0;
-      background: var(--primary);
-      color: var(--white);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex: none;
-      transition: background 0.2s ease;
-    }
-
-    .rb:hover {
-      background: var(--primary-hover);
-    }
-
-    .rb.g {
-      background: none;
-      color: var(--slate-500);
-      border: 1px solid var(--slate-200);
-    }
-
-    .rb.g:hover {
-      background: var(--slate-100);
-      color: var(--slate-800);
-    }
-
-    .ctx {
-      padding: 20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .ehd {
-      padding: 24px;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .eic {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--bad-bg);
-      color: var(--bad-text);
-      display: grid;
-      place-items: center;
-      flex: none;
-    }
-
-    /* ==========================================================================
-       9. FLOATING VIEW SWITCHER (DISCREET BOTTOM-LEFT CONTROL FOR PROTOTYPE TESTING)
-       ========================================================================== */
-    .state-switcher {
-      position: fixed;
-      bottom: 20px;
-      left: 24px;
-      z-index: 1000;
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 32px;
-      padding: 4px 6px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
-    }
-
-    .state-switcher__label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--slate-400);
-      padding: 0 8px 0 10px;
-      letter-spacing: 0.05em;
-    }
-
-    .state-switcher__btn {
-      border: 1px solid transparent;
-      background: none;
-      border-radius: 32px;
-      padding: 6px 14px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--slate-600);
-      transition: all 0.15s ease;
-      cursor: pointer;
-    }
-
-    .state-switcher__btn:hover {
-      color: var(--slate-950);
-      background: var(--slate-100);
-    }
-
-    .state-switcher__btn.on {
-      background: var(--primary);
-      color: var(--white);
-      box-shadow: 0 2px 6px rgba(47, 75, 255, 0.25);
-    }
-
-    @media (max-width: 1180px) {
-      .grid, .rg { grid-template-columns: 1fr; }
-      .setup, .chat { position: static; max-height: none; }
-    }
-
-    @media (max-width: 960px) {
-      .cols { grid-template-columns: 1fr; }
-      .col { border-right: 0; border-bottom: 1px solid var(--slate-200); min-height: 0; }
-    }
-
-    @media (max-width: 768px) {
-      .page { padding: 16px 14px 48px; }
-      .tikler-header { padding-left: 16px; padding-right: 16px; }
-      .tikler-nav { display: none; }
-      .head { flex-direction: column; align-items: flex-start; }
-      .fr { grid-template-columns: 1fr; gap: 8px; }
-      .fr.h { display: none; }
-      .stats { grid-template-columns: 1fr; }
-      .bar { flex-direction: column; align-items: stretch; }
-      .acts .pb, .acts .sb { flex: 1; }
-      .state-switcher { bottom: 85px; left: 16px; flex-wrap: wrap; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tikler · Document Status UX Options (40–50 Audience Review)</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #3b4df5;
+  --blue-hover: #2f3fd6;
+  --blue-bg: #eef0ff;
+  --blue-border: #9fa8ff;
+  --text: #1b1f2a;
+  --muted: #525866;
+  --faint: #646b7a;
+  --line: #e2e5ec;
+  --soft: #f6f7fa;
+  --card: #ffffff;
+  --ok-bg: #ecfccb;
+  --ok-text: #3f6212;
+  --ok-border: #bef264;
+  --rec-bg: #dbeafe;
+  --rec-text: #1d4ed8;
+  --rec-border: #93c5fd;
+  --wait-bg: #fef3c7;
+  --wait-text: #92400e;
+  --wait-border: #fcd34d;
+  --info-bg: #eff4ff;
+  --info-text: #1e40af;
+  --info-border: #c7d7fe;
+  --warn-bg: #fff6cc;
+  --warn-text: #8a5a00;
+  --warn-border: #f5df7b;
+}
+
+/* Compact mode overrides (mirrors original index.html ergonomics) */
+body.ergo-compact {
+  --blue: #3458dc;
+  --blue-hover: #2a49bf;
+  --blue-bg: #eef1fd;
+  --blue-border: #b9c6f6;
+  --text: #1c2030;
+  --muted: #6d7383;
+  --faint: #9ba1af;
+  --line: #e5e7ec;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Roboto, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  overflow: hidden;
+  background: #eceff4;
+}
+button, input { font-family: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible, .sel2:focus-visible, .opt:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ---------- left: app stage ---------- */
+.stage-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  background: #dfe4ec;
+  overflow: auto;
+  position: relative;
+}
+.stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+body.sim-laptop .stage-wrap {
+  padding: 18px;
+}
+body.sim-laptop .stage {
+  flex: none;
+  height: 680px;
+  max-height: 680px;
+  border-radius: 10px;
+  border: 2px solid #9aa4b2;
+  box-shadow: 0 18px 46px rgba(15, 23, 42, .22);
+}
+.sim-badge {
+  display: none;
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  z-index: 30;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+body.sim-laptop .sim-badge { display: inline-flex; align-items: center; gap: 6px; }
+
+.nav {
+  height: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.logo { display: flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 500; letter-spacing: -.3px; }
+.logo img { width: 28px; height: 28px; }
+.tabs { display: flex; gap: 20px; height: 56px; overflow: hidden; }
+.tab {
+  display: flex;
+  align-items: center;
+  color: #3f4555;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  position: relative;
+}
+.tab.active { color: var(--blue); }
+.tab.active::after {
+  content: "";
+  position: absolute;
+  left: -6px; right: -6px; bottom: 0;
+  height: 3px;
+  background: var(--blue);
+}
+.bgp {
+  padding: 22px 26px;
+  font-size: 19px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--text);
+  flex: 1;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, .48);
+  z-index: 5;
+}
+.pop {
+  position: absolute;
+  left: 20px; right: 20px; top: 24px; bottom: 24px;
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(16, 24, 40, .28);
+  z-index: 6;
+  overflow: hidden;
+}
+.ph2 {
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: none;
+}
+.pop h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+.pop h2 em { font-style: italic; font-weight: 500; }
+.sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+body.ergo-compact .sub { font-size: 13px; }
+
+.xb {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 22px;
+  color: var(--muted);
+  line-height: 1;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition: background .12s, color .12s;
+}
+.xb:hover { background: var(--soft); color: var(--text); }
+body.ergo-compact .xb { width: auto; height: auto; padding: 0 4px; border-radius: 4px; }
+
+/* ---------- summary bar above table (Option 3: calm) ---------- */
+.summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 22px;
+  background: #f8f9fc;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+  flex: none;
+  flex-wrap: wrap;
+}
+.summary-counts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.summary-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--text);
+}
+.summary-dot i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.summary-dot.d-rec i { background: #2563eb; }
+.summary-dot.d-wait i { background: #d97706; }
+.summary-dot.d-fil i { background: #65a30d; }
+.summary-sep { color: #b8bfcc; }
+.summary-actions { display: flex; align-items: center; gap: 14px; }
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  color: var(--blue);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.link-btn:hover { text-decoration: underline; }
+.link-btn.muted-link { color: var(--muted); font-weight: 500; }
+
+/* ---------- table ---------- */
+.pb {
+  flex: 1;
+  min-height: 0;
+  padding: 6px 22px 12px;
+  overflow: auto;
+}
+table { width: 100%; border-collapse: collapse; }
+th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+}
+body.ergo-compact th { font-size: 12.5px; }
+td {
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  vertical-align: middle;
+  transition: background-color 0.6s ease;
+}
+tr.tk td { background: #f3f5ff; }
+tr.just-filed td {
+  background: #ecfdf5 !important;
+  animation: fadeFiled 3.6s ease forwards;
+}
+@keyframes fadeFiled {
+  0%, 60% { background: #dcfce7; }
+  100% { background: #ffffff; }
+}
+tr.row-await td { color: var(--muted); }
+
+.cb-cell {
+  width: 48px;
+  padding: 0;
+}
+.cb-hit {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 8px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.cb-hit:hover .cbx { border-color: var(--blue); }
+.cbx {
+  width: 20px;
+  height: 20px;
+  border: 1.75px solid #9aa3b2;
+  border-radius: 4px;
+  display: inline-block;
+  position: relative;
+  background: #fff;
+  transition: background .12s, border-color .12s;
+}
+body.ergo-compact .cbx { width: 18px; height: 18px; border-color: #c3c7d0; border-width: 1.5px; border-radius: 3px; }
+.cbx.on { background: var(--blue); border-color: var(--blue); }
+.cbx.on::after {
+  content: "";
+  position: absolute;
+  left: 5.5px; top: 1.5px;
+  width: 5px; height: 10px;
+  border: solid #fff;
+  border-width: 0 2.2px 2.2px 0;
+  transform: rotate(45deg);
+}
+body.ergo-compact .cbx.on::after { left: 5px; top: 1.5px; width: 4px; height: 9px; border-width: 0 2px 2px 0; }
+
+.doc-name-cell { min-width: 190px; max-width: 310px; }
+.doc-name-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  line-height: 1.4;
+}
+a.dn {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+a.dn:hover { text-decoration: underline; }
+.dn-plain { color: var(--muted); font-weight: 500; }
+.opt-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: #f1f3f7;
+  border: 1px solid #d9dde7;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.st {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+body.ergo-compact .st { font-size: 11.5px; padding: 3px 9px; border: 0; }
+.st.rec { background: var(--rec-bg); color: var(--rec-text); border-color: var(--rec-border); }
+.st.fil { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+.st.wait { background: var(--wait-bg); color: var(--wait-text); border-color: var(--wait-border); }
+.loc-cell { max-width: 240px; line-height: 1.4; }
+.loc-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text);
+}
+.loc-empty { color: var(--faint); }
+.not-sub {
+  font-size: 13px;
+  color: var(--faint);
+  font-style: italic;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid #cbd2de;
+  background: #fff;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: background .12s, border-color .12s, opacity .12s;
+}
+body.ergo-compact .btn { height: 38px; padding: 0 16px; border-radius: 7px; border-color: var(--line); }
+.btn:hover:not(:disabled) { background: #f4f6fa; }
+.btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.btn.primary {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  font-weight: 600;
+}
+.btn.primary:hover:not(:disabled) { background: var(--blue-hover); border-color: var(--blue-hover); }
+.btn:disabled { opacity: .48; cursor: not-allowed; }
+.abtn {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  color: var(--blue);
+  border-color: #d5dbf2;
+  background: #fff;
+}
+.abtn:hover:not(:disabled) { background: var(--blue-bg); border-color: var(--blue-border); }
+body.ergo-compact .abtn { height: 32px; padding: 0 10px; font-size: 13px; border-color: var(--line); }
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .65s linear infinite;
+  display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- popup footer ---------- */
+.pf {
+  padding: 12px 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  background: #fff;
+  flex-wrap: wrap;
+}
+.foot-note {
+  margin-left: auto;
+  font-size: 13.5px;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.foot-info {
+  margin-left: auto;
+  font-size: 13.5px;
+  color: var(--info-text);
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.foot-warn {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 7px;
+  padding: 7px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ---------- wizard shared ---------- */
+.steps {
+  display: flex;
+  gap: 10px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--faint);
+  align-items: center;
+  flex: none;
+  background: #fff;
+}
+.steps span { display: inline-flex; align-items: center; gap: 7px; }
+.steps b {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #9aa3b2;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12.5px; font-weight: 600; color: var(--muted);
+}
+body.ergo-compact .steps b { width: 22px; height: 22px; border-color: #c3c7d0; color: #8a909c; font-size: 12px; }
+.steps .cur { color: var(--text); font-weight: 600; }
+.steps .cur b { background: var(--blue); border-color: var(--blue); color: #fff; }
+.steps .ok { color: var(--text); }
+.steps .ok b { background: #e8f5e9; border-color: #81c784; color: #2e7d32; }
+.steps em { width: 32px; height: 1px; background: #cbd2de; }
+
+.filing-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 24px;
+  background: #f5f7fc;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text);
+  flex: none;
+}
+.filing-strip-label {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.filing-strip-docs { flex: 1; min-width: 0; }
+.chip-inline {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid #d5dbe8;
+  border-radius: 6px;
+  padding: 1px 8px;
+  margin: 0 4px 3px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.strip-toggle {
+  background: none;
+  border: 0;
+  padding: 0 4px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.strip-toggle:hover { text-decoration: underline; }
+
+/* ---------- wizard container variants (Option 1) ---------- */
+.dim2 {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, .38);
+  z-index: 10;
+}
+.wz {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(580px, calc(100% - 36px));
+  max-height: calc(100% - 28px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(16, 24, 40, .35);
+  z-index: 11;
+  overflow: hidden;
+}
+.wz.wz-where { overflow: visible; }
+.wz.wz-wide { width: min(880px, calc(100% - 36px)); }
+
+.wh {
+  padding: 16px 24px 12px;
+  display: flex;
+  align-items: flex-start;
+  flex: none;
+  gap: 12px;
+}
+.wz h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--text); }
+.wb {
+  padding: 18px 24px 16px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+.wb.wb-visible { overflow: visible; }
+.wf {
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: none;
+  background: #fff;
+}
+
+/* In-place body reuse */
+.inplace-head {
+  padding: 14px 22px 12px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+.inplace-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.inplace-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+.inplace-body.where-wrap { overflow: visible; max-width: 580px; }
+
+/* Two-column Step 2 grid */
+.how-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .how-grid { grid-template-columns: 1fr; }
+}
+.how-preview-card {
+  position: sticky;
+  top: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8f9fc;
+  padding: 16px;
+}
+.how-preview-dest {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.dest-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+body.ergo-compact .dest-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; }
+.dest-path { font-size: 14px; font-weight: 600; color: var(--text); margin-top: 2px; word-break: break-word; }
+.preview-empty {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 18px 8px;
+  text-align: center;
+  border: 1.5px dashed #cbd2de;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.q { font-size: 16.5px; font-weight: 600; margin: 0 0 4px; color: var(--text); }
+.qs {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+body.ergo-compact .qs { font-size: 13px; margin-bottom: 14px; }
+
+.lab {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+body.ergo-compact .lab {
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: #8a909c;
+  text-transform: uppercase;
+}
+.dd { position: relative; margin-bottom: 16px; }
+.sel2 {
+  height: 46px;
+  border: 1px solid #c6cdd9;
+  border-radius: 8px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14.5px;
+  cursor: pointer;
+  background: #fff;
+  width: 100%;
+  transition: border-color .12s, box-shadow .12s;
+}
+body.ergo-compact .sel2 { height: 44px; border-color: var(--line); border-radius: 7px; }
+.sel2 svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; stroke-width: 2.2; flex: none; }
+.sel2.dis { background: var(--soft); cursor: not-allowed; color: var(--faint); }
+.sel2.open { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(59, 77, 245, .18); }
+.sel2 input { border: 0; outline: 0; font: inherit; flex: 1; min-width: 0; background: transparent; color: var(--text); }
+.ph { color: var(--faint); }
+.dd-clear {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: #eef0f4;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.dd-clear:hover { background: #dde2ec; color: var(--text); }
+.dd-hint { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
+
+.menu {
+  position: absolute;
+  left: 0; right: 0; top: 50px;
+  background: #fff;
+  border: 1px solid #cbd2de;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(16, 24, 40, .18);
+  z-index: 25;
+  max-height: 210px;
+  overflow: auto;
+}
+.menu .menu-item {
+  padding: 11px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu .menu-item:hover { background: var(--blue-bg); color: var(--blue); }
+.menu .menu-item.sel { background: var(--blue-bg); font-weight: 600; color: var(--blue); }
+.menu .none { padding: 12px 14px; font-size: 14px; color: var(--muted); cursor: default; }
+
+/* ---------- Step 2 options ---------- */
+.opt {
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color .12s, background-color .12s;
+}
+.opt:hover:not(.off) { border-color: #b4bcd0; background: #fbfcff; }
+.opt.on {
+  border-color: var(--blue);
+  background: #f7f8ff;
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.opt.off { opacity: .62; cursor: not-allowed; background: #f8f9fb; }
+.rd {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.75px solid #9aa3b2;
+  margin-top: 2px;
+  background: #fff;
+}
+.rd.on { border: 5.5px solid var(--blue); }
+.t1 { font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.35; }
+.t2 { font-size: 14px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+body.ergo-compact .t2 { font-size: 13px; }
+
+.recs-wrap {
+  margin-top: 11px;
+  border: 1px solid #d5dbe6;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.recs-search-bar {
+  padding: 8px 10px;
+  background: #f8f9fc;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.recs-search-bar input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  border: 1px solid #cbd2de;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 13.5px;
+  color: var(--text);
+  background: #fff;
+}
+.recs-count { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.recs-list { }
+.recs-list.capped { max-height: 210px; overflow-y: auto; }
+.rec-row {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rec-row:last-child { border-bottom: 0; }
+.rec-row:hover { background: #f5f7fe; }
+.rec-row.active { background: var(--blue-bg); }
+.rec-row .rd { margin-top: 2px; }
+.rec-main { flex: 1; min-width: 0; }
+.rec-title { font-weight: 500; color: var(--text); line-height: 1.35; }
+.rec-meta { font-size: 13px; color: var(--muted); margin-top: 1px; }
+body.ergo-compact .rec-meta { font-size: 12px; color: var(--faint); }
+.recs-cap {
+  padding: 9px 12px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.recs-empty {
+  padding: 14px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- What will happen tree ---------- */
+.res-inline { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+.rl {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+body.ergo-compact .rl {
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  color: #8a909c;
+  text-transform: uppercase;
+}
+.rt { font-size: 14.5px; line-height: 1.5; color: var(--text); }
+.tree {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  background: #fff;
+}
+.res-inline .tree { background: var(--soft); }
+.tree .r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  line-height: 1.35;
+}
+.tree .c { padding-left: 24px; color: #3f4555; position: relative; }
+.tree .c::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 0;
+  bottom: 50%;
+  width: 10px;
+  border-left: 1.5px solid #cbd2de;
+  border-bottom: 1.5px solid #cbd2de;
+  border-bottom-left-radius: 4px;
+}
+.tree svg { width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 1.8; flex: none; }
+.pill-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  border-radius: 999px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  flex: none;
+}
+.pill-new { color: #1d4ed8; background: #dbeafe; }
+.pill-main { color: #3730a3; background: #e0e7ff; }
+.pill-sup { color: #475569; background: #e2e8f0; }
+
+/* ---------- preview modal & toast ---------- */
+.pv {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100% - 40px));
+  max-height: calc(100% - 40px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(16, 24, 40, .36);
+  padding: 18px 22px 20px;
+  z-index: 20;
+}
+.pv .page {
+  margin-top: 14px;
+  height: 300px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: repeating-linear-gradient(#fff, #fff 24px, #eef0f4 24px, #eef0f4 25px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 16px;
+  text-align: center;
+}
+.toast {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  background: #14532d;
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px 14px 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(460px, calc(100% - 44px));
+}
+body.ergo-compact .toast { background: #1c2030; }
+.toast-x {
+  background: rgba(255,255,255,.15);
+  color: #fff;
+  border: 0;
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.toast-x:hover { background: rgba(255,255,255,.28); }
+
+/* ---------- right: UX comparison control panel ---------- */
+.controls {
+  flex: none;
+  width: 380px;
+  border-left: 1px solid #cbd2de;
+  background: #f9fafc;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: #1b1f2a;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.ch {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid #e2e5ec;
+  background: #fff;
+  flex: none;
+}
+.ch-k { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #3b4df5; }
+.ch h1 { margin: 4px 0 0; font-size: 16px; font-weight: 700; color: #1b1f2a; }
+.presets {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.preset-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd2de;
+  background: #fff;
+  color: #1b1f2a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.preset-btn:hover { background: #f1f5f9; }
+.preset-btn.active {
+  background: #3b4df5;
+  border-color: #3b4df5;
+  color: #fff;
+}
+.cb {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px 20px;
+}
+.grp { margin-bottom: 16px; }
+.grp-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.opt-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid #dce1ea;
+  border-radius: 8px;
+  background: #fff;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: border-color .12s, background .12s;
+  width: 100%;
+  text-align: left;
+}
+.opt-card:hover { border-color: #9fa8ff; background: #fbfcff; }
+.opt-card.on { border-color: #3b4df5; background: #eef0ff; }
+.opt-card .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #94a3b8;
+  margin-top: 2px;
+  flex: none;
+  background: #fff;
+}
+.opt-card.on .dot { border: 4.5px solid #3b4df5; }
+.opt-card-t { font-size: 12.5px; font-weight: 600; color: #1b1f2a; }
+.opt-card-d { font-size: 11.5px; color: #525866; margin-top: 1px; line-height: 1.35; }
+.rec-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #166534;
+  background: #dcfce7;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.scn-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.scn-btn {
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid #dce1ea;
+  background: #fff;
+  color: #1b1f2a;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.scn-btn:hover { border-color: #3b4df5; background: #eef0ff; color: #3b4df5; }
+.scn-btn.active { border-color: #3b4df5; background: #eef0ff; color: #3b4df5; font-weight: 600; }
+
+.vp-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid #dce1ea;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  width: 100%;
+  text-align: left;
+}
+.vp-toggle.on { border-color: #1e293b; background: #f1f5f9; }
+.vp-box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #64748b;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: #fff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.vp-toggle.on .vp-box { background: #1e293b; border-color: #1e293b; }
+
+.live-note {
+  margin-top: 14px;
+  padding: 11px 12px;
+  background: #fff;
+  border: 1px solid #dce1ea;
+  border-left: 3px solid #3b4df5;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #334155;
+}
+.live-note b { color: #1b1f2a; display: block; margin-bottom: 3px; font-size: 12.5px; }
+
+.cf {
+  padding: 10px 18px 13px;
+  border-top: 1px solid #e2e5ec;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: #525866;
+  flex: none;
+}
+.cf button {
+  background: none;
+  border: 0;
+  color: #3b4df5;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+@media (max-width: 1040px) {
+  body { flex-direction: column; overflow: auto; }
+  .stage-wrap { flex: none; min-height: 660px; }
+  .stage { height: 660px; }
+  .controls { width: auto; border-left: 0; border-top: 1px solid #cbd2de; }
+}
+</style>
 </head>
-<body class="new-design-v2">
-
-  <!-- AUTHENTIC TIKLER GLOBAL NAVIGATION BAR -->
-  <header class="tikler-header" role="banner">
-    <div class="tikler-header__left">
-      <a href="#files" class="tikler-logo-link" aria-label="Tikler Home">
-        <!-- Official Tikler Vector Logo -->
-        <svg class="tikler-logo-svg" viewBox="0 0 1160 420" xmlns="http://www.w3.org/2000/svg">
-          <g>
-            <path fill="#CCCCCC" d="M343.48,38.18h-66.5c-0.63,0-1.22-0.29-1.6-0.79l-8-10.86c-9.42-12.8-24.37-20.35-40.26-20.35h-79.08 c-26.03,0-47.41,19.89-49.78,45.3c2.76-0.88,5.71-1.35,8.77-1.35c11.2,0,20.93,6.38,25.76,15.69h76.42 c4.83-9.31,14.56-15.69,25.76-15.69s20.93,6.38,25.76,15.69h24.81c38.66,0,70,31.34,70,70v200.36h1.38c27.61,0,50-22.38,50-50 V101.62C406.92,66.58,378.51,38.18,343.48,38.18z"/>
-            <path fill="#01252D" d="M285.54,103.82c17.65,0,32,14.36,32,32v228c0,17.64-14.35,32-32,32h-228c-17.65,0-32-14.36-32-32v-228 c0-17.64,14.35-32,32-32H285.54 M285.54,85.82h-228c-27.61,0-50,22.39-50,50v228c0,27.61,22.39,50,50,50h228 c27.61,0,50-22.39,50-50v-228C335.54,108.21,313.15,85.82,285.54,85.82L285.54,85.82z"/>
-            <path fill="#01252D" d="M107.03,127.84c-4.97,0-9-4.03-9-9V79.12c0-4.97,4.03-9,9-9s9,4.03,9,9v39.72 C116.02,123.81,112,127.84,107.03,127.84z"/>
-            <path fill="#01252D" d="M234.96,127.84c-4.97,0-9-4.03-9-9V79.12c0-4.97,4.03-9,9-9s9,4.03,9,9v39.72 C243.96,123.81,239.93,127.84,234.96,127.84z"/>
-            <rect x="78.63" y="171.18" fill="#FD0E2D" width="48.05" height="48.05"/>
-            <rect x="147.51" y="171.18" fill="#FF5800" width="48.05" height="48.05"/>
-            <rect x="216.68" y="171.18" fill="#FFA306" width="48.05" height="48.05"/>
-            <rect x="147.51" y="240.09" fill="#16B100" width="48.05" height="48.05"/>
-            <rect x="147.51" y="308.99" fill="#02AD95" width="48.05" height="48.05"/>
-            <!-- Wordmark: Tikler -->
-            <path fill="#01252D" d="M522.57,339.6c3.21,0,6.98-0.32,11.29-0.96c4.31-0.64,7.57-1.38,9.78-2.2v19c-2.3,1.01-5.85,2-10.67,2.96 c-4.82,0.96-9.71,1.45-14.67,1.45c-29.56,0-44.34-15.56-44.34-46.68v-88h-21.34v-11.84l21.62-9.92l9.92-32.22h14.74v34.7h43.65 v19.28h-43.65v87.31c0,8.72,2.09,15.42,6.27,20.11C509.33,337.26,515.14,339.6,522.57,339.6z"/>
-            <path fill="#01252D" d="M578.92,164.98c0-5.51,1.4-9.5,4.2-11.98c2.8-2.48,6.27-3.72,10.4-3.72c3.86,0,7.23,1.24,10.12,3.72 c2.89,2.48,4.34,6.47,4.34,11.98c0,5.42-1.45,9.41-4.34,11.98s-6.27,3.86-10.12,3.86c-4.13,0-7.6-1.29-10.4-3.86 C580.32,174.39,578.92,170.4,578.92,164.98z M605.64,357.09h-24.79V205.88h24.79V357.09z"/>
-            <path fill="#01252D" d="M685.13,279.28l8.4-10.74l9.64-11.57l48.34-51.09h28.92l-61.14,64.59l65.41,86.62h-29.88l-52.47-70.51 l-17.21,15.01v55.5h-24.51V142.81h24.51v111.96l-1.1,24.51H685.13z"/>
-            <path fill="#01252D" d="M843.11,357.09h-24.79V142.81h24.79V357.09z"/>
-            <path fill="#01252D" d="M962.39,359.84c-22.68,0-40.46-6.86-53.36-20.59c-12.9-13.72-19.35-32.61-19.35-56.67 c0-24.24,6.01-43.54,18.04-57.91c12.03-14.37,28.28-21.55,48.75-21.55c19,0,34.15,6.13,45.45,18.38 c11.29,12.26,16.94,28.85,16.94,49.78v15.01H915.3c0.46,17.17,4.82,30.21,13.08,39.11c8.26,8.91,19.97,13.36,35.12,13.36 c8.08,0,15.74-0.71,23-2.13c7.25-1.42,15.74-4.2,25.48-8.33v21.76c-8.36,3.58-16.21,6.11-23.55,7.57 C981.07,359.11,972.4,359.84,962.39,359.84z M956.2,223.37c-11.84,0-21.21,3.81-28.09,11.43c-6.89,7.62-10.97,18.23-12.26,31.81 h76.98c-0.19-14.14-3.44-24.88-9.78-32.22C976.71,227.04,967.76,223.37,956.2,223.37z"/>
-            <path fill="#01252D" d="M1134.7,203.13c6.7,0,12.62,0.55,17.76,1.65l-3.03,22.86c-5.6-1.28-11.06-1.93-16.39-1.93 c-7.99,0-15.4,2.2-22.24,6.61c-6.84,4.41-12.19,10.49-16.04,18.25c-3.86,7.76-5.78,16.37-5.78,25.82v80.7h-24.79V205.88h20.38 l2.75,27.68h1.1c5.78-10.01,12.62-17.58,20.52-22.72C1116.84,205.7,1125.42,203.13,1134.7,203.13z"/>
-          </g>
-        </svg>
-      </a>
-
-      <!-- Primary Tikler Navigation Items with Selected State -->
-      <nav class="tikler-nav" aria-label="Global Navigation">
-        <a href="#knowledge-hub" class="tikler-nav-link selected">Knowledge Hub</a>
-        <a href="#files" class="tikler-nav-link">Workspaces</a>
-        <a href="#calendar" class="tikler-nav-link">Calendar</a>
-        <a href="#tasks" class="tikler-nav-link">Task Manager</a>
-        <a href="#archives" class="tikler-nav-link">Archives</a>
-        <a href="#requests" class="tikler-nav-link">Requests</a>
-      </nav>
+<body>
+<div class="stage-wrap">
+  <span class="sim-badge">Simulated 125% laptop height (680px)</span>
+  <div class="stage" id="stage"></div>
+</div>
+<aside class="controls" aria-label="UX Design Options">
+  <div class="ch">
+    <div class="ch-k">UX Design Review · 40–50 Age Group</div>
+    <h1>Compare Document Status Options</h1>
+    <div class="presets">
+      <button type="button" class="preset-btn" data-preset="recommended">Recommended (40–50)</button>
+      <button type="button" class="preset-btn" data-preset="original">Original index.html</button>
     </div>
+  </div>
+  <div class="cb" id="cbody"></div>
+  <div class="cf">
+    <button type="button" id="reset">Start over</button>
+    <span>Keyboard: Esc closes top layer</span>
+  </div>
+</aside>
 
-    <!-- Right-Hand Header Utility Actions -->
-    <div class="tikler-header__right">
-      <!-- Global Search -->
-      <button type="button" class="tikler-icon-btn" aria-label="Global Search" title="Search Tikler">
-        <svg width="20" height="20" fill="none" viewBox="0 0 25 24">
-          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.5 17c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zM21.5 21l-6-6"/>
-        </svg>
-      </button>
+<script>
+const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHYAAAB4CAYAAAAnrQZhAAAQZ0lEQVR4nO2de5Ac1XWHv3N7untmteIlBOYRx4KVoCStENqHhAyINQnEpnBCUcLGBdg4pBIDqXJs4yTlCjHOy67YkBd2COWKgYQUGBvKLogxweIhCaHVREK7EmFXgABjXpZAAu1OT3ffkz9mdrWPWWlmd2Znd9Rf1ap2+3HPUf+67z339O17IaEhkXo7cCh6e3ubBwYGTnBd9yhrbapWdkQk9Dzv3Tlz5ry9YMGCXK3sTCczTthsNnuyMeZSVb1EVVuBE1Q1DZgamo1FZAB4A8gCPzHG/Ozss89+r4Y2a8qMEXbDhg0npNPpPzHGXOu67omqShzHWGtR1ZrbFxGMMaRSKVSVKIpetNberqp3tLe3D9TcgSozI4Tt7u7+RCqV+kfP81ry+TxxHNfbJVKpFKlUijAMNw0ODt6wevXq/623T5VQd2G7u7tvTKVS3zHGeGEY1tudcfi+TxRFe8Mw/FxnZ+dP6+1PudRV2M2bN1/ved7t1lqstfV05ZAUq+cDcRxf3t7e/mi9/SmHugmbzWYvNMY8DPgzoeo9HK7rEsfxW8B5K1as6K+3P4ejlpHmhGzduvUYVf2u4zizQlSAMAxxXfdEa+2d69atS9fbn8NRF2GjKLoxk8ksyufz9TA/aYIgIJ1Or2lubr653r4cjmmvirdv335sEAQ9ruueEkXRdJufMsVuURSG4dW+768PgmDK19D3fQ3DMHYcZ7C/v//9K664YsrV2LQL293dfWU6nb43CILpNl01jDHEcawi8n4Vi42BQeAdEXlBRDZYa9e1t7f3TKawaRd2y5Yt96TT6atyudmduRMRRKp7+YaSJMYYRIQgCAIR2aiq/+b7/o+XLl1adts1rcL29vZ6uVzu+blz55421GctZnnqkpQQEVzXxZjRoUYcx0RRNC0Zr0Mx5F/Rp01RFN3c0dHxWFnn1tSzMWzduvWYOI5vMca8aq3dBxwjIstV9QLf90+ZToF93yefz+dUdYO1dpOIvCYiBjjdGPNRVe10XdfMlADP8zziOI6stbft37//5q6urkNWeXXPPAFs2bLleOBaY8yfO45zbC0zUMYYHMchjuP7wzD8u5UrV24be4yqmm3btp1vrf2653lr8vl83Z9eKDzB6XSaXC73SBRF16xcuXLPhMdOp2OHI5vNtonIfY7jnF4LcUUEx3HiOI6/2tbWduvhju/r6/P379//bc/zbpwpTy5AJpMhCIKncrncZatXr95b6pgZJSzApk2bzvI87xeu6x5X7TRjKpViYGDgLzo6Ov663HNUVbLZ7F1NTU1XH+pmU1VUddreRmUyGQYHB3+STqfXlgqqZpywANls9vOu636pml0i13XJ5/PPHzhw4Mqurq6KOtDFpuJHxph5Y2MAEVFAVNUXkbmqeqzv+16xS1TTICyTyTAwMPCNjo6Ovxy7r37C/uaaNK88OWEAsG7dutQFF1xQVZMiMrGgixd77FwSww9LRm+qKoAzdvsTTzzB3LlzZd68ec7bb789J5VKnaCqZwLnisjHVPWsdDot+Xy+6i86itF8EMfx+R0dHZtH7pt+Yc9ctkhi/h5hMco2DcOvsPv5V6bdj2HWOqbl+ZvUyNUogVp7Gy/uuKcaJW/ZssUFVhpjPg+s9TyvOQiCqj7Bvu+Ty+Uef/nlly8embGaXmFbWnyRzDqMcw5qQQzY+Od68nGX8OST9ckvLmz9rBjzA4YutmqsVs/jxd5nqmlm8+bNS1Op1NdE5NMiQrXSqcWkhoZheFFnZ+f/DG2f5pcA/qnACmwMqmBjQFfy6p550+vHQQR+G6XgjyoY4+Cwptp2Ojs7e1esWHFlHMefstb+yvf9qpSrqriuK8aYPxy5fXqFtenSYWWz1LEvoeMbPtWaZUna29vvD8OwKwzDZ9Pp6rz9K/azf2v9+vUnD22rfEjnSW1NzA1aUNOCciLGZlAE4fANR5yfj6rD6ByrT44vsmjpvop9qQbKEka6rgpIF4uWlieuIqjEGHkfeB3VPvp7dgMTRkorV67se/bZZy8B7kun0xdONW9urcX3/WOA1cADUEkbu/CsTiG+BuQi0AWISYFU1korJR8QxNQvPh+qgkciApUk+HXEL2oPoNKrhgeJ7b28uOO1iU7buHHjcb7vP+x53qqpdu2KGalb29vbvwzlXM6PtJ4hHl9HuRxj3JIXImE0QzeGte+o6L+Qsreyc+cHpQ7dtGnTAtd1n3Ic59SpBFS+7xMEwX+3t7d/Ag7XxrYsvUo8nkbMpwEXaxNRy0EVrAWR+SLOLRI5j3NGa2upQ1etWvUycD2FQeuTNlnMeJ2kqgYOJWxL65+KMXeDzKdUx3rorhQpVqXl/EzgeEVlVPmnVKVVsT8jrsVIhgTGdIqVn7Ow9bxS//22trafRlH0H1OJlIt946b+/n4XJgqeFrXeIMg3Sz6dYkCtxepuhFdRDiBlP8ZzgDWMvKFUQ5QnEa3Pm3fVsxFzynBDKQJW/w/RXRWU4SAcC7IAkROL20bstyDyIVEe0IVLLqJ/x3Nji4ii6JYgCH7XGHPMFDJU8vrrrwuUul0XLTtXVB8DSY+KFkVA9QBwtyp30yQ9bN9+oCKzH162QHx9Hhhxa+o+Fb+FvuyvJ/M/mSqysPUexFw1HNQZg2r4Z/Tt/FbFhS1qOx6Cc0XljxC5uHD5Rl5DA2q3a+ydz0vZcb2AzZs3/1NTU9MfTyZKLn610P/BBx8s6+rqyo2uik9qaxKr/4yMFdWAklWxXdrfcz27ejZVLCqAg1tyu1iv4rKqho5vjlTG5YTLoi/7a/p6H9L+nt9R1c8B746qntWCMcvEBF8rdbox5s7icJhJmR9V1qi/mvNXYczyUdWIGLB2verAx+nb0T1li0cK/T13Kfp7qO4dVTFaC8gXOG35wrGntLW19cZx3D00HGYqHBS2pcUX5Ybx1W/8S1X7GXbtemfK1lQFHVf9C9bW7y2Tlgwgq5OR6+95Sq1+gbHJCsc0ixNdN/ZwEVFjzCNjx2BNhhFBjN+G0Do2YFLl5kN1sivCT70PHEwfFqqcHIGt42eKsm9cNCvm3aoV/2Lv/WAfLETgRQrZrcs4dVWmxBnr8/m8TrU6PmhN5EKMkRF/g9p+Dvj3TcnCSF7Y+gbw7xgDpthNUO7k1Z7qXcgKUWO/j43fG/bJ2l2oeaiqNsT8A2oPpigLD8/p+AcWlzh8VxzH+6Yq7HB3R5AVo7O9Aio/441sNZ8m1aO9L7M/3CLIWYp2s6v3/iqWXzl9O7p14eIuUa4QZcCG0T3sfv71qtpIRZvJO/0YOXO4RhRjkHgZhS/oh0mn03tyudxbU+z2DAsrwKmMyeOr2C2TLnkistkQuHtG5a/6d25T2FYzn3buzLNwaS+YMw/2l0FEFoy1uXTp0nx3d/feqbazhbPb2lIUkgcjULD69pRKTxjJW+O2KEdPcOzgVI0VhB0cFEolK0Rm7tfIsw2V0a8BC49qyceyOEBuStTlM8qE2pMI26AkwjYoibANSiJsg5II26AkwjYoibANSs2mitW5Z87DyTRDBaMBRJR35/9KGP25h67FwXAyToU34iCD8iDjsmd6B03MSc+vqKw08F5ur1xHNScUqRk1EzYy7t+mrP2M1fJMGCBGB52j3+tkH7vH7D4OeBplXhnD0gs4gMcjwKfG7Wv2LkDsfVQy3j8C0u4XIfx+BWfVjZoJi2oaobmiR0xJgY5PbUYIPnMRmssuq5AkbSq5L8IlTfPEY/VL4ACx1nEIT2XUTthiNrTca1e8ASY+XLGFLwkqsK4TlGeKeyrJyBaOn1EvpQ5FEjw1KImwDUoibIOSCNugJMI2KImwDUoibIOSCNugJMI2KDVMKeJhTGV3jtrMIVKKaRzKzxY5QMREKUAHj8puaw8Iapqpqyq1XAhwAzZ241KTiZSgoJkERDJ+roY0OZT7iTmq7BylAkLprwOtfY28PEAlE6wWZkzsq+CMulIzYVP7e24Hbq9GWfJD9gG/X42yAOSz0RZgbbXKm4kkbWyDkgjboCTCNiiJsA3KrAjfT72fTOCxVlKkyx7O4oIGvPLOZcyK1SOrzawQNu9zFMp3xWNOud0d8cCGPAqJsDMWiVB1GNSgfGFRUJi966xNkaSNbVASYRuURNgGJRG2QUmEbVASYRuURNgGJRG2QUmEbVASYRuUWZFS1ACRJtLiUfbne+KBBhOOeWp4ZoWwmYB9g01cQx6/3Lc7WviMsrqzmM587Pz58y3MEmFfuZYc8GC9/ZjJGGMQkfeWLFkSQtLGNgzGGFR119AEm4mwDYSIbBz6PRG2ATDGkMvlcqlUql4LAyfUguJyLo8vX768f2jbrAieeOyOo2V/9D2MOYq4zLDY85Aw/6y9/Ma/qq1z9aW4LLhV1W8z4gOY2SHsO4Np8d1L8dxmbJmLWHkumg8nt+LVLCKdTjMwMPCfHR0dT4zcPjuE9T0FmyMfNpdcGXNi6rhEeO3xfZ9cLvdCFEU3jd2XtLGzFM/ziKLozTiOrzznnHPGLSSRCDvLEBEymQxxHO+y1l7a2dm5tdRxibCzBBHB8zxSqRRBEPw4DMOPtbW1Tbgu0uxoY488jDEGx3GGf4IgII7jZ6IourWjo+OBwxWQCDsDEZED1tp9cRzvt9bujqLoGVV9eN++fRu7urqiw5eQCDsjyefz1xljUlEUvb9q1ar9kykjEXYGUirKrZQkeGpQEmEblNlUFTtUsvRm4dgj9sadHcLGoeKk9hBb0DJfAsQOCJMKPBqB2SHsjr177IpjzyXKmLKXVg1d8KWCJUQai9kh7C23WEotrJswIYU2KJNRpMTATpHZIfxsQMYMhRVAtKxkw2QoCJvNhqBj2iMB5NRaGT7y0HHXUpS9tbJ2MGpUXh67mreorq6V4SOKM86YC7Js1AyfClZkV61MDguryOZRuqqCyMUsaju+VsaPGCKvC5EPF0axF7E2j8bP1crkwSfW8jhxPGI+UAUxH8IG19fK+BHBmjUpEb46apsIiO7g6Ez/BGdNmYPCvtSzA5ENyIg+vVpE5Cu0tK6qlQMNzy/33IQxHx31tIqgmHsLsU1tGJmZsWq5bdxMzyJzRfgvFi5eXisnGpaFrX8gRr7ByDmbRSC2bxBzdy1Nj065vdjzMFYfGf3UKoh8RHAeZeGyayjMGZ1wKBYtOl4Wtn5H4F8ZlysQ1PA3vLR93PKn1WT8NO2nL24R46xH5MSx1QcAqusV7gH7NIF5k/neETv72TBhKHzAHIyehvBxgasRs4Cxs6sbA7F9WI/2LqtlNQylhAU4fcnFYsyPEJkzSlwoCiygNkB1D0fwtHYjEKAZkXmIkcJ8f2OvmwFrn9NYL+bl3ppn0UoLC3B66yfFyA8Qjh3n5PDZE59+xKHD/4zHGLC2W8PUWnZvfWU63Dm0MqctbRfHfA8j7WiJuzDh0Azd+Ja71Iu+xM6dNcs0jTN92CMWL24mMjeKmusR+Y3CxkTkCRlqqlCw+qwa/SZ9vQ9NuxtlH9myfD7YS0X4JOjZwImAj0hlKyc3LArKBwivgmxUwwM0u7+odZA0EZNrJFs6j8IZPIlIjxv31uJIREQRO4jjvU34/pvs2pUElAm14f8BjjllYkzTPHYAAAAASUVORK5CYII=";
+const CH = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+const DOCI = '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg>';
+const EYE = '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+const DLS = '<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#86efac;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="m5 12 5 5L20 7"/></svg>';
 
-      <!-- Feedback / Help -->
-      <button type="button" class="tikler-icon-btn" aria-label="Help &amp; Feedback" title="Help &amp; Feedback">
-        <svg width="20" height="20" fill="none" viewBox="0 0 25 24">
-          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.5 21c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9zM12.5 17v.01"/>
-          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.5 13.5c-.018-.325.07-.646.25-.917.18-.27.443-.475.75-.583.376-.144.713-.373.986-.67.272-.295.472-.65.583-1.037.112-.387.132-.794.06-1.19-.073-.396-.236-.77-.478-1.092-.241-.321-.554-.583-.914-.763-.36-.18-.756-.275-1.159-.277-.402 0-.8.092-1.16.27-.36.179-.675.438-.918.759"/>
-        </svg>
-      </button>
+const WS = {
+  HCV: ['Angela Brooks', 'David Martinez', 'Maria Alvarez'],
+  PH: ['James Chen', 'Sarah Johnson', 'Thomas Reed'],
+  Finance: ['Vendors 2026'],
+  'Board Activity': ['2024 Board Packets']
+};
 
-      <!-- Notifications -->
-      <button type="button" class="tikler-icon-btn" aria-label="Notifications" title="Notifications">
-        <svg width="20" height="20" fill="none" viewBox="0 0 25 24">
-          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.5 5c0-.53.21-1.04.586-1.414C11.46 3.21 11.97 3 12.5 3c.53 0 1.04.21 1.414.586.375.375.586.884.586 1.414 1.148.543 2.127 1.388 2.832 2.445C18.037 8.502 18.44 9.731 18.5 11v3c.075.622.295 1.217.643 1.738.347.521.812.953 1.357 1.262h-16c.545-.309 1.01-.74 1.357-1.262.348-.52.568-1.116.643-1.738v-3c.06-1.269.463-2.498 1.168-3.555C8.373 6.388 9.352 5.543 10.5 5M9.5 17v1c0 .796.316 1.559.879 2.121.562.563 1.325.879 2.121.879s1.559-.316 2.121-.879c.563-.562.879-1.325.879-2.121v-1"/>
-        </svg>
-        <span class="tikler-notif-dot"></span>
-      </button>
+const RECS = {
+  'PH/Thomas Reed': [],
+  'PH/Sarah Johnson': [
+    ['2026 Annual Recertification Packet', 'Recertification', 'Added Dec 1, 2026'],
+    ['Lease Addendum — Rent Adjustment', 'Lease Document', 'Added Nov 18, 2026'],
+    ['Proof of Utility Allowance', 'Verification', 'Added Oct 29, 2026'],
+    ['Household Income Worksheet 2026', 'Worksheet', 'Added Oct 12, 2026'],
+    ['Inspection Checklist — Unit 4B', 'Inspection', 'Added Sep 24, 2026'],
+    ['Employer Verification Letter', 'Verification', 'Added Aug 15, 2026'],
+    ['Bank Statement — July 2026', 'Financial', 'Added Aug 03, 2026'],
+    ['Insurance Declaration Page', 'Compliance', 'Added Jul 19, 2026'],
+    ['Lease Agreement 2026–2027', 'Lease Document', 'Added Mar 04, 2026'],
+    ['W9 — Property Owner', 'Tax Form', 'Added Jan 22, 2026'],
+    ['2025 Annual Recertification Packet', 'Recertification', 'Added Dec 02, 2025'],
+    ['Original Move-In Packet', 'Onboarding', 'Added Mar 10, 2025']
+  ],
+  'Finance/Vendors 2026': [
+    ['Acme Plumbing — Master Vendor File', 'Vendor Record', 'Added Dec 10, 2026'],
+    ['GreenScape Lawn — 2026 Contract', 'Contract', 'Added Dec 04, 2026'],
+    ['Metro Electric — COI Renewal', 'Compliance', 'Added Nov 28, 2026'],
+    ['Harbor Cleaning — Invoice Nov 2026', 'Invoice', 'Added Nov 19, 2026'],
+    ['Summit HVAC — Service Agreement', 'Contract', 'Added Nov 02, 2026'],
+    ['City Pest Control — W9 Update', 'Tax Form', 'Added Oct 20, 2026'],
+    ['Bright Roofing — Estimate #442', 'Estimate', 'Added Oct 08, 2026'],
+    ['QuickLock Security — Key Log', 'Operations', 'Added Sep 14, 2026'],
+    ['Atlas Painting — Change Order 2', 'Contract', 'Added Aug 28, 2026'],
+    ['SafeElevators — Annual Certificate', 'Compliance', 'Added Jul 11, 2026'],
+    ['Riverfront Flooring — Final Invoice', 'Invoice', 'Added Jun 03, 2026'],
+    ['ProPaint Supply — Credit App', 'Vendor Record', 'Added Jan 15, 2026']
+  ],
+  'Board Activity/2024 Board Packets': [
+    ['December 2024 Board Agenda', 'Agenda', 'Added Dec 05, 2024'],
+    ['November 2024 Approved Minutes', 'Minutes', 'Added Nov 18, 2024'],
+    ['Q4 2024 Budget Review Deck', 'Presentation', 'Added Oct 29, 2024']
+  ]
+};
+const DEFREC = [
+  ['2026 Annual Recertification', 'Recertification', 'Added Dec 1, 2026'],
+  ['Lease Agreement', 'Lease Document', 'Added Mar 4, 2026'],
+  ['2025 Annual Recertification', 'Recertification', 'Added Dec 2, 2025']
+];
 
-      <!-- User Avatar / Profile Option -->
-      <button type="button" class="tikler-avatar-btn" id="profileBtn" aria-label="User Account" title="Rahul Kumar (Manager)">
-        RK
-      </button>
+const SCENARIOS = {
+  mix: {
+    label: 'Typical mix (3 received, 1 awaiting, 1 filed)',
+    docs: [
+      { id: 'ach', name: 'ACH/Direct Deposit/Voided Check', status: 'received', time: 'Dec 13, 2026 02:09 PM', filed: null, optional: false, tick: false },
+      { id: 'inc', name: '2026 Annual Recertification — Household Income Verification', status: 'received', time: 'Dec 13, 2026 02:11 PM', filed: null, optional: false, tick: false },
+      { id: 'coi', name: 'Certificate of Insurance', status: 'received', time: 'Dec 13, 2026 02:09 PM', filed: null, optional: true, tick: false },
+      { id: 'add', name: 'Signed Lease Addendum', status: 'awaiting', time: '—', filed: null, optional: false, tick: false },
+      { id: 'w9', name: 'W9', status: 'filed', time: 'Dec 13, 2026 02:10 PM', filed: 'PH / Sarah Johnson', optional: false, tick: false }
+    ],
+    openTo: 'popup'
+  },
+  one: {
+    label: '1 unfiled doc only',
+    docs: [
+      { id: 'coi', name: 'Certificate of Insurance', status: 'received', time: 'Dec 14, 2026 09:45 AM', filed: null, optional: true, tick: false },
+      { id: 'add', name: 'Signed Lease Addendum', status: 'awaiting', time: '—', filed: null, optional: false, tick: false },
+      { id: 'ach', name: 'ACH/Direct Deposit/Voided Check', status: 'filed', time: 'Dec 13, 2026 02:09 PM', filed: 'PH / Sarah Johnson', optional: false, tick: false },
+      { id: 'w9', name: 'W9', status: 'filed', time: 'Dec 13, 2026 02:10 PM', filed: 'PH / Sarah Johnson', optional: false, tick: false }
+    ],
+    openTo: 'popup'
+  },
+  zero: {
+    label: '0 unfiled (Awaiting + Filed)',
+    docs: [
+      { id: 'add', name: 'Signed Lease Addendum', status: 'awaiting', time: '—', filed: null, optional: false, tick: false },
+      { id: 'util', name: 'Utility Account Confirmation', status: 'awaiting', time: '—', filed: null, optional: true, tick: false },
+      { id: 'ach', name: 'ACH/Direct Deposit/Voided Check', status: 'filed', time: 'Dec 13, 2026 02:09 PM', filed: 'PH / Sarah Johnson', optional: false, tick: false },
+      { id: 'w9', name: 'W9', status: 'filed', time: 'Dec 13, 2026 02:10 PM', filed: 'PH / Sarah Johnson', optional: false, tick: false }
+    ],
+    openTo: 'popup'
+  },
+  step2full: {
+    label: 'Jump to Step 2 (12-doc folder)',
+    docs: [
+      { id: 'ach', name: 'ACH/Direct Deposit/Voided Check', status: 'received', time: 'Dec 13, 2026 02:09 PM', filed: null, optional: false, tick: true },
+      { id: 'inc', name: '2026 Annual Recertification — Household Income Verification', status: 'received', time: 'Dec 13, 2026 02:11 PM', filed: null, optional: false, tick: true },
+      { id: 'coi', name: 'Certificate of Insurance', status: 'received', time: 'Dec 13, 2026 02:09 PM', filed: null, optional: true, tick: false },
+      { id: 'add', name: 'Signed Lease Addendum', status: 'awaiting', time: '—', filed: null, optional: false, tick: false },
+      { id: 'w9', name: 'W9', status: 'filed', time: 'Dec 13, 2026 02:10 PM', filed: 'PH / Sarah Johnson', optional: false, tick: false }
+    ],
+    openTo: 'how',
+    ws: 'PH',
+    folder: 'Sarah Johnson'
+  },
+  step2empty: {
+    label: 'Jump to Step 2 (empty folder)',
+    docs: [
+      { id: 'ach', name: 'ACH/Direct Deposit/Voided Check', status: 'received', time: 'Dec 13, 2026 02:09 PM', filed: null, optional: false, tick: true },
+      { id: 'coi', name: 'Certificate of Insurance', status: 'received', time: 'Dec 13, 2026 02:09 PM', filed: null, optional: true, tick: true },
+      { id: 'add', name: 'Signed Lease Addendum', status: 'awaiting', time: '—', filed: null, optional: false, tick: false },
+      { id: 'w9', name: 'W9', status: 'filed', time: 'Dec 13, 2026 02:10 PM', filed: 'PH / Sarah Johnson', optional: false, tick: false }
+    ],
+    openTo: 'how',
+    ws: 'PH',
+    folder: 'Thomas Reed'
+  }
+};
 
-      <!-- Profile Dropdown Popup -->
-      <div class="user-profile-menu" id="profileMenu" role="menu">
-        <div class="user-profile-menu__header">
-          <span class="user-profile-menu__name">Rahul Kumar</span>
-          <span class="user-profile-menu__role">Manager · Housing Operations</span>
-          <span class="user-profile-menu__email">rahul@tikler.io</span>
-        </div>
-        <a href="#profile" class="user-profile-menu__item" role="menuitem">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          My Profile
-        </a>
-        <a href="#settings" class="user-profile-menu__item" role="menuitem">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          Workspace Settings
-        </a>
-        <div class="user-profile-menu__divider"></div>
-        <a href="#logout" class="user-profile-menu__item logout" role="menuitem">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          Sign Out
-        </a>
+const defaultOpts = () => ({
+  layout: 'inplace',   // 'inplace' | 'overlay2col' | 'overlay1col'
+  vocab: 'doc',        // 'doc' | 'record'
+  guidance: 'calm',    // 'calm' | 'yellow'
+  ergo: 'enhanced',    // 'enhanced' | 'compact'
+  simLaptop: false
+});
+
+let OPTS = defaultOpts();
+let S = {};
+let toastTimer = null;
+let highlightTimer = null;
+
+function cloneDocs(key) {
+  return SCENARIOS[key].docs.map(d => ({ ...d }));
+}
+
+function loadScenario(key) {
+  const sc = SCENARIOS[key];
+  clearTimeout(toastTimer);
+  clearTimeout(highlightTimer);
+  S = {
+    scenario: key,
+    screen: sc.openTo,
+    docs: cloneDocs(key),
+    ws: sc.ws || null,
+    folder: sc.folder || null,
+    open: null,
+    filter: '',
+    recFilter: '',
+    mode: null,
+    rec: null,
+    main: null,
+    stripExpanded: false,
+    preview: null,
+    openingId: null,
+    downloadingId: null,
+    filing: false,
+    justFiledIds: [],
+    toast: null
+  };
+  applyBodyClasses();
+  render();
+}
+
+function applyBodyClasses() {
+  document.body.classList.toggle('ergo-compact', OPTS.ergo === 'compact');
+  document.body.classList.toggle('sim-laptop', OPTS.simLaptop);
+}
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const unfiled = () => S.docs.filter(d => d.status === 'received' && !d.filed);
+const awaiting = () => S.docs.filter(d => d.status === 'awaiting');
+const filedDocs = () => S.docs.filter(d => d.status === 'filed' || d.filed);
+const picked = () => unfiled().filter(d => d.tick);
+const recsFor = () => {
+  if (!S.ws || !S.folder) return [];
+  const k = S.ws + '/' + S.folder;
+  return Object.prototype.hasOwnProperty.call(RECS, k) ? RECS[k] : DEFREC;
+};
+
+function sortDocs(docs) {
+  const weight = d => (d.status === 'received' && !d.filed) ? 1 : (d.status === 'awaiting' ? 2 : 3);
+  return [...docs].sort((a, b) => weight(a) - weight(b) || a.name.localeCompare(b.name));
+}
+
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  S.toast = msg;
+  render();
+  toastTimer = setTimeout(() => {
+    S.toast = null;
+    render();
+  }, 5500);
+}
+
+function vocabText(n) {
+  const isDoc = OPTS.vocab === 'doc';
+  return {
+    c1Title: isDoc ? 'Attach to an existing document in this folder' : "Add to a record that's already in the folder",
+    c1Desc: isDoc
+      ? (n === 1 ? 'Adds it as a supporting document under that document.' : 'Adds them as supporting documents under that document.')
+      : (n === 1 ? 'It becomes a supporting document of that record.' : 'They become supporting documents of that record.'),
+    c1Empty: isDoc ? 'This folder has no documents yet.' : 'This folder has no records yet.',
+    c2Title: isDoc ? 'Group together as one main document' : 'Keep together as one new record',
+    c2Desc: isDoc
+      ? `Pick one main document; the ${n === 2 ? 'other attaches as a supporting document' : 'others attach as supporting documents'}.`
+      : `One main document, with the ${n === 2 ? 'other' : 'others'} attached to it.`,
+    c3Title: n === 1 ? 'File on its own' : 'File as separate documents',
+    c3Desc: n === 1 ? 'It sits in the folder on its own.' : 'Each document sits in the folder on its own.',
+    searchPh: isDoc ? 'Filter existing documents…' : 'Filter existing records…',
+    noMatch: isDoc ? 'No matching documents' : 'No matching records',
+    resC1: (rec) => isDoc
+      ? `<b>${plural(n, 'document')}</b> will be attached to <b>${esc(rec)}</b> as supporting ${n === 1 ? 'document' : 'documents'}.`
+      : `<b>${plural(n, 'document')}</b> will be added to <b>${esc(rec)}</b> as supporting ${n === 1 ? 'document' : 'documents'}.`,
+    resC2: () => isDoc
+      ? `<b>1 main document</b> will be filed, with ${n === 2 ? 'the other document' : 'the other ' + (n - 1) + ' documents'} attached as supporting.`
+      : `<b>1 new record</b> will be created, with ${n === 2 ? 'the other document' : 'the other ' + (n - 1) + ' documents'} attached to it.`,
+    resC3: () => `<b>${plural(n, 'separate document')}</b> will be added to the folder.`,
+    itemNoun: isDoc ? 'document' : 'record'
+  };
+}
+
+function stepsHTML(cur) {
+  return '<div class="steps">' +
+    ['Where', 'How'].map((label, i) => {
+      const idx = i + 1;
+      const cls = idx === cur ? 'cur' : (idx < cur ? 'ok' : '');
+      return `<span class="${cls}"><b>${idx < cur ? '✓' : idx}</b>${label}</span>`;
+    }).join('<em></em>') +
+    '</div>';
+}
+
+function filingStripHTML() {
+  if (OPTS.ergo !== 'enhanced') return '';
+  const p = picked();
+  const limit = 3;
+  const shown = S.stripExpanded ? p : p.slice(0, limit);
+  const more = p.length - shown.length;
+  return `<div class="filing-strip">
+    <span class="filing-strip-label">Filing · Abdi Al:</span>
+    <span class="filing-strip-docs">
+      ${shown.map(d => `<span class="chip-inline">${esc(d.name)}</span>`).join('')}
+      ${more > 0 ? `<button type="button" class="strip-toggle" data-a="stripToggle">+${more} more</button>` : ''}
+      ${S.stripExpanded && p.length > limit ? `<button type="button" class="strip-toggle" data-a="stripToggle">Show less</button>` : ''}
+    </span>
+  </div>`;
+}
+
+function ddHTML(key, label, val, phText, opts, disabled) {
+  const open = S.open === key;
+  const isEnh = OPTS.ergo === 'enhanced';
+  const filtered = opts.filter(o => o.toLowerCase().includes(S.filter.toLowerCase()));
+  const list = open
+    ? `<div class="menu" role="listbox">${
+        filtered.length
+          ? filtered.map(o => `<div role="option" class="menu-item ${val === o ? 'sel' : ''}" data-a="pick" data-k="${key}" data-v="${esc(o)}">${esc(o)}</div>`).join('')
+          : '<div class="none">No matches found</div>'
+      }</div>`
+    : '';
+  const inner = open
+    ? `<input id="ddin" type="text" placeholder="${esc(phText)}" value="${esc(S.filter)}" autocomplete="off" aria-label="${esc(label)}">`
+    : (val ? `<span>${esc(val)}</span>` : `<span class="ph">${esc(phText)}</span>`);
+  const clearBtn = (isEnh && val && !disabled && !open)
+    ? `<button type="button" class="dd-clear" data-a="clearDd" data-k="${key}" aria-label="Clear ${esc(label)}">×</button>`
+    : '';
+  const hint = (isEnh && !disabled && opts.length > 0 && !val)
+    ? `<div class="dd-hint">Showing ${opts.length} ${opts.length === 1 ? 'option' : 'options'} — type to filter</div>`
+    : '';
+  return `<label class="lab" for="${open ? 'ddin' : ''}">${label}</label>
+    <div class="dd">
+      <div class="sel2 ${disabled ? 'dis' : ''} ${open ? 'open' : ''}" tabindex="${disabled ? '-1' : '0'}" ${disabled ? '' : `data-a="open" data-k="${key}"`}>
+        ${inner}${clearBtn}${CH}
       </div>
-    </div>
-  </header>
+      ${list}
+      ${hint}
+    </div>`;
+}
 
-  <!-- MAIN ADMIN V2 PAGE -->
-  <main class="page">
-    <div class="crumb">
-      <button type="button" class="back" aria-label="Back to Knowledge Hub" id="i3" data-v="setup" title="Back to Knowledge Hub"></button>
-      <a href="#knowledge-hub">Knowledge Hub</a>
-      <span class="crumb-sep">›</span>
-      <b>Compliance Assistant</b>
-    </div>
+function resultContentHTML() {
+  const p = picked(), n = p.length, v = vocabText(n);
+  if (S.mode === 'a' && S.rec) {
+    return `<div class="rt">${v.resC1(S.rec)}</div>
+      <div class="tree">
+        <div class="r">${DOCI}<b style="font-weight:600">${esc(S.rec)}</b></div>
+        ${p.map(d => `<div class="r c">${DOCI}<span>${esc(d.name)}</span> <span class="pill-tag pill-sup">SUPPORTING</span> <span class="pill-tag pill-new">NEW</span></div>`).join('')}
+      </div>`;
+  }
+  if (S.mode === 'b' && S.main) {
+    const m = p.find(d => d.id === S.main) || p[0];
+    return `<div class="rt">${v.resC2()}</div>
+      <div class="tree">
+        <div class="r">${DOCI}<b style="font-weight:600">${esc(m.name)}</b> <span class="pill-tag pill-main">MAIN</span> <span class="pill-tag pill-new">NEW</span></div>
+        ${p.filter(d => d !== m).map(d => `<div class="r c">${DOCI}<span>${esc(d.name)}</span> <span class="pill-tag pill-sup">SUPPORTING</span> <span class="pill-tag pill-new">NEW</span></div>`).join('')}
+      </div>`;
+  }
+  if (S.mode === 'c') {
+    return `<div class="rt">${v.resC3()}</div>
+      <div class="tree">
+        ${p.map(d => `<div class="r">${DOCI}<span>${esc(d.name)}</span> <span class="pill-tag pill-new">NEW</span></div>`).join('')}
+      </div>`;
+  }
+  return '';
+}
 
-    <div class="head">
-      <h1 id="t">Compliance Assistant</h1>
-      <p id="d">Select a Workspace, Subfolder, and Document on the left, then use the dropdowns on the right to review against Policies, SOPs, Forms, and the Document Checklist.</p>
-    </div>
+function choicesHTML() {
+  const p = picked(), n = p.length, recs = recsFor(), v = vocabText(n);
+  const isEnh = OPTS.ergo === 'enhanced';
+  const showSearch = isEnh && recs.length > 5;
+  const q = isEnh ? S.recFilter.trim().toLowerCase() : '';
+  const visibleRecs = q ? recs.filter(r => r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q)) : recs;
 
-    <!-- ======================================================================
-         STATE 1: SETUP (3-Column Document Picker + Dropdown Criteria Panel)
-         ====================================================================== -->
-    <section id="setup-v" class="grid">
-      <!-- Left Card: 3-Column Cascading Browser -->
-      <div class="card">
-        <div class="ch">
-          <div>
-            <h2 class="primary-heading">Choose Target Document</h2>
-            <p class="sub">Follow steps 1 to 3 below: Select a Workspace, pick a Subfolder, and select the Document to evaluate.</p>
-          </div>
-          <button type="button" class="bd info" id="wsBadge" data-a="toggle-multi" style="border: 1px solid var(--primary-border); cursor: pointer;" title="Toggle Single / Multi-Workspace Mode">1 Workspace Mode</button>
-        </div>
-
-        <div class="cols">
-          <!-- Column 1: Workspace -->
-          <div class="col">
-            <div class="col-h">
-              <span class="col-h-title"><span class="step-num">1</span> <span class="primary-input-label">Workspace</span></span>
-              <span class="sub" id="wsCount"></span>
-            </div>
-            <div class="srch-wrapper">
-              <span class="srch-icon" id="s0"></span>
-              <input class="primary-textbox srch-input" placeholder="Filter workspaces..." oninput="S.q[0]=this.value;rCols()" aria-label="Filter workspaces" />
-            </div>
-            <div class="list" id="l0"></div>
-          </div>
-
-          <!-- Column 2: Subfolder -->
-          <div class="col">
-            <div class="col-h">
-              <span class="col-h-title"><span class="step-num">2</span> <span class="primary-input-label">Subfolder</span></span>
-              <span class="sub" id="sfCount"></span>
-            </div>
-            <div class="srch-wrapper">
-              <span class="srch-icon" id="s1"></span>
-              <input class="primary-textbox srch-input" placeholder="Filter subfolders..." oninput="S.q[1]=this.value;rCols()" aria-label="Filter subfolders" />
-            </div>
-            <div class="list" id="l1"></div>
-          </div>
-
-          <!-- Column 3: Document -->
-          <div class="col">
-            <div class="col-h">
-              <span class="col-h-title"><span class="step-num">3</span> <span class="primary-input-label">Document</span></span>
-              <span class="sub" id="docCount"></span>
-            </div>
-            <div class="srch-wrapper">
-              <span class="srch-icon" id="s2"></span>
-              <input class="primary-textbox srch-input" placeholder="Filter documents..." oninput="S.q[2]=this.value;rCols()" aria-label="Filter documents" />
-            </div>
-            <div class="list" id="l2"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Card: Review Setup (Dropdowns + Checkbox Checklist) -->
-      <aside class="card setup" id="panel" aria-live="polite"></aside>
-    </section>
-
-    <!-- ======================================================================
-         STATE 2: REVIEWING PROGRESS
-         ====================================================================== -->
-    <section id="run-v" hidden></section>
-
-    <!-- ======================================================================
-         STATE 3: REVIEW RESULTS
-         ====================================================================== -->
-    <section id="result-v" class="rg" hidden>
-      <div class="stack">
-        <div class="card ctx" id="ctx"></div>
-
-        <div class="stats">
-          <div class="card stat">
-            <div>
-              <span class="bd ok">Passed</span>
-              <div class="sub" style="margin-top:8px">Compliant items</div>
-            </div>
-            <strong style="color:var(--ok-text)">02</strong>
-          </div>
-          <div class="card stat">
-            <div>
-              <span class="bd warn">Needs Attention</span>
-              <div class="sub" style="margin-top:8px">Missing or incomplete</div>
-            </div>
-            <strong style="color:var(--warn-text)">02</strong>
-          </div>
-          <div class="card stat">
-            <div>
-              <span class="bd info">Manual Review</span>
-              <div class="sub" style="margin-top:8px">Verify details</div>
-            </div>
-            <strong style="color:var(--primary)">01</strong>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="ch">
-            <h2 class="primary-heading">Compliance Findings</h2>
-            <div class="tabs" id="ft" role="tablist"></div>
-          </div>
-          <div class="fr h">
-            <span class="primary-input-label">Status</span>
-            <span class="primary-input-label">Finding &amp; Details</span>
-            <span class="primary-input-label">Source Reference</span>
-          </div>
-          <div id="fl"></div>
-        </div>
-
-        <div class="card">
-          <div class="ch">
-            <div>
-              <h2 class="primary-heading">Missing or Incomplete Items</h2>
-              <p class="sub">Resolve these items in the document, then run the compliance review again.</p>
-            </div>
-          </div>
-          <div class="mi">
-            <span class="wi" id="w1"></span>
-            <div class="tx">
-              <span class="nm">Adult signature missing on Page 4</span>
-              <span class="mt">Required by Workspace Policy 5.3</span>
-            </div>
-            <button type="button" class="lk" data-a="noop">Open Document</button>
-          </div>
-          <div class="mi">
-            <span class="wi" id="w2"></span>
-            <div class="tx">
-              <span class="nm">Second income verification document missing</span>
-              <span class="mt">Required by Document Checklist Item 4</span>
-            </div>
-            <button type="button" class="lk" data-a="noop">Open Document</button>
-          </div>
-        </div>
-
-        <div class="srcs">
-          <span class="sub">Evaluated Sources:</span>
-          <span class="ref">Annual Recertification Policies § 5.3</span>
-          <span class="ref">Resident Eligibility SOP § 6.1</span>
-          <span class="ref">Annual Review Checklist</span>
-        </div>
-      </div>
-
-      <aside class="card chat">
-        <div class="ch">
-          <div>
-            <h2 class="primary-heading">Ask About These Findings</h2>
-            <p class="sub">Answers are grounded strictly in the evaluated sources above.</p>
-          </div>
-        </div>
-        <div class="msgs" id="msgs">
-          <div class="m">Ask me why an item was flagged or what a specific policy or checklist requires.</div>
-        </div>
-        <div class="cmp">
-          <div class="row" id="cq"></div>
-          <div class="cmp-input-row">
-            <input id="qi" class="primary-textbox" style="min-height: 44px !important; font-size: 14px !important;" placeholder="Type a question about these findings..." aria-label="Ask about these review findings" />
-            <button type="button" class="rb g" aria-label="Voice input" id="i4"></button>
-            <button type="button" class="rb" aria-label="Send question" data-a="send" id="i5"></button>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ======================================================================
-         STATE 4: UNABLE TO REVIEW (ERROR RECOVERY)
-         ====================================================================== -->
-    <section id="error-v" hidden></section>
-
-    <!-- STICKY BOTTOM ACTION BAR -->
-    <div class="bar" id="bar"></div>
-  </main>
-
-  <!-- DISCREET PROTOTYPE STATE SWITCHER (BOTTOM-LEFT) -->
-  <aside class="state-switcher" id="stateSwitcher" aria-label="Prototype state switcher">
-    <span class="state-switcher__label">State</span>
-    <button type="button" class="state-switcher__btn on" data-v="setup">1. Setup</button>
-    <button type="button" class="state-switcher__btn" data-v="run">2. Reviewing</button>
-    <button type="button" class="state-switcher__btn" data-v="result">3. Results</button>
-    <button type="button" class="state-switcher__btn" data-v="error">4. Error</button>
-  </aside>
-
-  <script>
-    const P = {
-      folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-      file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
-      check: '<path d="M5 12l5 5L20 7"/>',
-      okc: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
-      search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
-      back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
-      alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
-      info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-      x: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
-      send: '<path d="M7 17L17 7M8 7h9v9"/>',
-      mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
-      bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',
-      dot: '<circle cx="12" cy="12" r="3"/>',
-      chev: '<path d="M6 9l6 6 6-6"/>'
-    };
-
-    const $ = s => document.querySelector(s);
-    const ic = (n, z = 18) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
-
-    const base = {
-      pol: ['Annual Recertification Policies', 'Resident Eligibility Policy', 'Fair Housing Policy', 'Records Retention Policy'],
-      sop: ['Resident Eligibility SOP', 'Income Verification SOP', 'Unit Inspection SOP'],
-      frm: ['HUD-9887 Consent Form', 'Annual Recertification Form', 'Household Composition Form']
-    };
-
-    const W = [
-      { id: 'h', n: 'Housing Operations', ...base, sf: ['John Smith', 'Maria Garcia', 'Priya Patel', 'Daniel Okafor', 'Lena Fischer'] },
-      { id: 'r', n: 'Resident Services', pol: ['Service Request Policy', 'Privacy Policy'], sop: ['Intake SOP', 'Referral SOP'], frm: ['Intake Form', 'Release of Information'], sf: ['Ahmed Khan', 'Grace Lee', 'Tomás Rivera'] },
-      { id: 'f', n: 'Finance & Billing', ...base, sf: ['Q3 Rent Roll', 'Vendor Invoices'] },
-      { id: 'm', n: 'Maintenance', ...base, sf: ['Building A', 'Building B'] },
-      { id: 'c', n: 'Compliance Audits', ...base, sf: ['2025 Audit', '2026 Audit'] },
-      { id: 'p', n: 'HR Onboarding', ...base, sf: ['New Hires 2026'] }
-    ];
-
-    const DOCS = [
-      { n: 'Annual Recertification – 2026', type: 'Template', s: 'Active', m: 'Jan 15, 2026', c: 'Annual Review Checklist' },
-      { n: 'Signed Lease Agreement.pdf', type: 'File upload', s: 'Active', m: 'Mar 2, 2025', c: null },
-      { n: 'Household Income Verification', type: 'Online form', s: 'Pending', m: 'Dec 9, 2025', c: 'Income Verification Checklist' },
-      { n: 'Move-in Inspection Report', type: 'Template', s: 'Archived', m: 'Aug 21, 2024', c: null }
-    ];
-
-    const SB = { Active: 'ok', Pending: 'warn', Archived: 'neu' };
-    const SC = ['Missing Required Documents', 'Missing Signatures', 'Incomplete Forms', 'Income Verification', 'Expired Documents'];
-
-    const F = [
-      ['ok', 'Resident application completed', 'Signed and dated within the last 12 months.', 'Policy 2.1'],
-      ['ok', 'Required consent forms present', 'All 3 consent forms found on pages 2 to 4.', 'SOP 3.2'],
-      ['warn', 'Income verification may be incomplete', 'Only one of two required income sources is documented.', 'Checklist 4'],
-      ['warn', 'Adult signature not found', 'Household member 2 has no signature on page 4.', 'Policy 5.3'],
-      ['info', 'Asset documentation should be reviewed', 'Asset totals changed since the last recertification.', 'SOP 6.1']
-    ];
-
-    const FL = { ok: 'Passed', warn: 'Needs attention', info: 'Review' };
-    const FI = { ok: 'okc', warn: 'alert', info: 'info' };
-
-    const CQ = [
-      'What is missing from this record?',
-      'Why was income verification flagged?',
-      'Which policy requires the adult signature?'
-    ];
-    const CA = {
-      [CQ[0]]: 'Two items need attention: the adult signature on page 4 (Policy 5.3) and a second income verification document (Checklist 4).',
-      [CQ[1]]: 'Checklist 4 requires two consecutive income sources. Only one paystub was found in the uploaded document.',
-      [CQ[2]]: 'Workspace Policy 5.3 requires every adult household member (18+) to sign the annual recertification form.'
-    };
-
-    const init = () => ({
-      v: 'setup',
-      multiWs: false,
-      wsList: ['h'],
-      ws: 'h',
-      sf: 0,
-      doc: 0,
-      pol: new Set(W[0].pol),
-      sop: new Set(W[0].sop),
-      frm: new Set(W[0].frm),
-      cl: true,
-      scope: new Set(SC.slice(0, 4)),
-      openDd: null,
-      f: 'all',
-      q: ['', '', '']
-    });
-
-    let S = init(), T;
-
-    const ws = () => W.find(w => w.id === S.ws);
-    const dc = () => (S.doc == null ? null : DOCS[S.doc]);
-    const hasCl = () => !!(dc() && dc().c && S.cl);
-    const src = () => S.pol.size + S.sop.size + S.frm.size + (hasCl() ? 1 : 0);
-    const path = () => `${ws().n} › Subfolder: ${ws().sf[S.sf]}`;
-
-    function clr(f) {
-      for (let j = f; j < 3; j++) {
-        S.q[j] = '';
-        const inp = document.querySelectorAll('.srch-input')[j];
-        if (inp) inp.value = '';
-      }
-    }
-
-    /* =========================================================================
-       STEP 1: 3-COLUMN CASCADING BROWSER (Workspace -> Subfolder -> Document)
-       ========================================================================= */
-    const item = (a, i, icn, nm, mt, on, extra = '') => `
-      <button type="button" class="it" data-a="${a}" data-i="${i}" aria-pressed="${on}">
-        <span class="ic">${ic(icn)}</span>
-        <span class="tx">
-          <span class="nm">${nm}</span>
-          <span class="mt">${mt}</span>
-        </span>
-        ${extra}
-        ${on ? `<span class="ck">${ic('check', 14)}</span>` : ''}
-      </button>`;
-
-    const hit = (s, q) => s.toLowerCase().includes(q.toLowerCase());
-
-    function rCols() {
-      const wList = W.filter(w => hit(w.n, S.q[0]));
-      $('#wsCount').textContent = `${wList.length} available`;
-      $('#l0').innerHTML = wList.map(w => {
-        const isOn = S.multiWs ? S.wsList.includes(w.id) : S.ws === w.id;
-        return item('w', w.id, 'folder', w.n, `${w.sf.length} subfolders · ${w.pol.length} policies`, isOn);
-      }).join('') || '<div class="empty"><span class="empty-title">No workspaces match</span><span>Try a different search term.</span></div>';
-
-      if (!S.ws) {
-        $('#sfCount').textContent = '';
-        $('#l1').innerHTML = '<div class="empty"><span class="empty-title">Step 2: Choose a Subfolder</span><span>Select a Workspace in column 1 first.</span></div>';
-      } else {
-        const sfList = ws().sf.map((n, i) => [n, i]).filter(x => hit(x[0], S.q[1]));
-        $('#sfCount').textContent = `${sfList.length} subfolders`;
-        $('#l1').innerHTML = sfList.map(([n, i]) =>
-          item('s', i, 'folder', n, `${DOCS.length} documents`, S.sf === i)
-        ).join('') || '<div class="empty"><span class="empty-title">No subfolders match</span></div>';
-      }
-
-      if (S.sf == null) {
-        $('#docCount').textContent = '';
-        $('#l2').innerHTML = '<div class="empty"><span class="empty-title">Step 3: Choose a Document</span><span>Select a Subfolder in column 2 to view its documents.</span></div>';
-      } else {
-        const dList = DOCS.map((d, i) => [d, i]).filter(x => hit(x[0].n, S.q[2]));
-        $('#docCount').textContent = `${dList.length} documents`;
-        $('#l2').innerHTML = dList.map(([d, i]) =>
-          item('d', i, 'file', d.n, `${d.type} · ${d.s} · ${d.m}`, S.doc === i, d.c ? '<span class="bd pur">1 Checklist</span>' : '')
-        ).join('') || '<div class="empty"><span class="empty-title">No documents match</span></div>';
-      }
-    }
-
-    /* =========================================================================
-       STEP 2: RIGHT-HAND REVIEW SETUP PANEL (Dropdowns + Checkbox Checklist)
-       ========================================================================= */
-    function renderDropdown(key, label, sourceNote, allItems) {
-      const selectedSet = S[key];
-      const total = allItems.length;
-      const count = selectedSet.size;
-      const isOpen = S.openDd === key;
-
-      let summaryText = 'None selected (Click to choose)';
-      if (count === total) {
-        summaryText = `All ${label} (${total} included)`;
-      } else if (count === 1) {
-        summaryText = Array.from(selectedSet)[0];
-      } else if (count > 1) {
-        summaryText = `${Array.from(selectedSet)[0]} + ${count - 1} more`;
-      }
-
-      const countBadgeClass = count === 0 ? 'dropdown-trigger__count is-zero' : 'dropdown-trigger__count';
-
-      return `
-        <div class="field-block">
-          <div class="field-header">
-            <span class="primary-input-label">${label}</span>
-            <span class="sub" style="font-size:12px">${sourceNote}</span>
-          </div>
-          <button type="button" class="dropdown-trigger" data-a="dd-toggle" data-k="${key}" aria-expanded="${isOpen}">
-            <div class="dropdown-trigger__text">
-              <span class="dropdown-trigger__main">${summaryText}</span>
-            </div>
-            <span class="${countBadgeClass}">${count} of ${total}</span>
-            <span class="dropdown-chevron">${ic('chev', 18)}</span>
-          </button>
-          ${isOpen ? `
-            <div class="dropdown-menu" role="listbox" aria-label="${label}">
-              <div class="dropdown-menu__top">
-                <span>Select ${label}</span>
-                <div>
-                  <button type="button" class="lk" data-a="dd-all" data-k="${key}">Select All</button>
-                  <button type="button" class="lk" data-a="dd-none" data-k="${key}">Clear</button>
+  const recListHTML = S.mode === 'a'
+    ? `<div class="recs-wrap">
+        ${showSearch ? `<div class="recs-search-bar">
+          <input id="recin" type="text" placeholder="${esc(v.searchPh)}" value="${esc(S.recFilter)}" autocomplete="off" aria-label="${esc(v.searchPh)}">
+          <span class="recs-count">${visibleRecs.length} of ${recs.length}</span>
+        </div>` : ''}
+        <div class="recs-list ${isEnh && recs.length > 4 ? 'capped' : ''}">
+          ${visibleRecs.length
+            ? visibleRecs.map(r => `<div class="rec-row ${S.rec === r[0] ? 'active' : ''}" data-a="rec" data-v="${esc(r[0])}">
+                <span class="rd ${S.rec === r[0] ? 'on' : ''}"></span>
+                <div class="rec-main">
+                  <div class="rec-title">${esc(r[0])}</div>
+                  <div class="rec-meta">${isEnh ? esc(r[1]) + ' · ' + esc(r[2]) : esc(r[2])}</div>
                 </div>
-              </div>
-              <div class="dropdown-menu__list">
-                ${allItems.map((itemName, idx) => `
-                  <label class="dropdown-option">
-                    <input type="checkbox" data-a="dd-check" data-k="${key}" data-i="${idx}" ${selectedSet.has(itemName) ? 'checked' : ''} />
-                    <span>${itemName}</span>
-                  </label>
-                `).join('')}
-              </div>
-              <div class="dropdown-menu__footer">
-                <button type="button" class="lk" data-a="dd-close">Done</button>
-              </div>
-            </div>
-          ` : ''}
+              </div>`).join('')
+            : `<div class="recs-empty">${esc(v.noMatch)}</div>`}
         </div>
-      `;
-    }
+      </div>`
+    : '';
 
-    function rPanel() {
-      const d = dc(), p = $('#panel');
-      if (!d) {
-        p.innerHTML = `
-          <div class="ch"><h2 class="primary-heading">Review Setup</h2></div>
-          <div class="empty">
-            <span class="empty-title">No Document Selected Yet</span>
-            <span>Select a Workspace, Subfolder, and Document on the left to configure your Policies, SOPs, Forms, and Checklist.</span>
-          </div>`;
-        return;
-      }
-
-      const w = ws();
-      const wsSourceLabel = S.multiWs && S.wsList.length > 1
-        ? `From ${S.wsList.length} selected workspaces`
-        : `Attached to ${w.n}`;
-
-      p.innerHTML = `
-        <div class="ch">
-          <div>
-            <h2 class="primary-heading">Review Setup</h2>
-            <p class="sub">Customize the criteria for this compliance run.</p>
-          </div>
+  const optA = recs.length
+    ? `<div class="opt ${S.mode === 'a' ? 'on' : ''}" data-a="mode" data-v="a" tabindex="0">
+        <span class="rd ${S.mode === 'a' ? 'on' : ''}"></span>
+        <div style="flex:1;min-width:0">
+          <div class="t1">${esc(v.c1Title)}</div>
+          <div class="t2">${esc(v.c1Desc)}</div>
+          ${recListHTML}
         </div>
-        <div class="sp-b">
-          <!-- Target Document Summary Banner -->
-          <div class="doc-summary">
-            <span class="nm">${d.n}</span>
-            <span class="sub">${path()}</span>
-            <div class="row" style="margin-top:4px">
-              <span class="bd ${SB[d.s]}">${d.s}</span>
-              <span class="bd info">${d.type}</span>
-              <span class="sub">Modified ${d.m}</span>
-            </div>
-          </div>
-
-          <!-- Workspace-Bound Dropdowns: Policies, SOPs, Forms -->
-          ${renderDropdown('pol', 'Policies', wsSourceLabel, w.pol)}
-          ${renderDropdown('sop', 'SOPs', wsSourceLabel, w.sop)}
-          ${renderDropdown('frm', 'Forms', wsSourceLabel, w.frm)}
-
-          <!-- Document-Bound Checklist -->
-          <div class="checklist-card ${d.c ? 'has-cl' : ''}">
-            <div class="field-header">
-              <span class="primary-input-label">Document Checklist</span>
-              <span class="bd ${d.c ? 'pur' : 'neu'}">${d.c ? '1 Attached to Document' : 'None Attached'}</span>
-            </div>
-            ${d.c ? `
-              <label class="checklist-checkbox-row">
-                <input type="checkbox" data-a="cl" ${S.cl ? 'checked' : ''} />
-                <span>
-                  Use <strong>${d.c}</strong>
-                  <span class="sub" style="display:block;font-weight:400;margin-top:2px">Evaluates mandatory document-level items alongside workspace policies.</span>
-                </span>
-              </label>
-            ` : `
-              <p class="sub" style="margin:0">No checklist is attached to this document. The compliance check will evaluate your selected Workspace Policies, SOPs, and Forms.</p>
-            `}
-          </div>
-
-          <!-- Hardcoded Review Scope Dropdown + Active Summary Chips -->
-          <div>
-            ${renderDropdown('scope', 'Review Scope', 'Hardcoded preset checks', SC)}
-            <div class="scope-chips" aria-label="Selected review scope items">
-              ${Array.from(S.scope).map(s => `<span class="scope-chip">${ic('check', 12)}${s}</span>`).join('')}
-            </div>
-          </div>
+      </div>`
+    : `<div class="opt off">
+        <span class="rd"></span>
+        <div>
+          <div class="t1">${esc(v.c1Title)}</div>
+          <div class="t2">${esc(v.c1Empty)}</div>
         </div>
-      `;
-    }
+      </div>`;
 
-    const rS = () => { rCols(); rPanel(); };
-
-    /* =========================================================================
-       STICKY BOTTOM ACTION BAR (NEW-GLOBAL-V2 BUTTONS & MONOSPACE STATS)
-       ========================================================================= */
-    function rBar() {
-      const d = dc(), b = $('#bar');
-      let h;
-      if (S.v === 'setup') {
-        const ok = d && src() > 0 && S.scope.size > 0;
-        h = `
-          <div class="bar-left">
-            <div class="bar-counter">
-              <strong>${String(src()).padStart(2, '0')}</strong>
-              <span>Sources Active</span>
+  const optB = n > 1
+    ? `<div class="opt ${S.mode === 'b' ? 'on' : ''}" data-a="mode" data-v="b" tabindex="0">
+        <span class="rd ${S.mode === 'b' ? 'on' : ''}"></span>
+        <div style="flex:1;min-width:0">
+          <div class="t1">${esc(v.c2Title)}</div>
+          <div class="t2">${esc(v.c2Desc)}</div>
+          ${S.mode === 'b' ? `<div class="recs-wrap">
+            <div class="recs-cap">Which one is the main document?</div>
+            <div class="recs-list">
+              ${p.map(d => `<div class="rec-row ${S.main === d.id ? 'active' : ''}" data-a="main" data-v="${d.id}">
+                <span class="rd ${S.main === d.id ? 'on' : ''}"></span>
+                <div class="rec-main"><div class="rec-title">${esc(d.name)}</div></div>
+              </div>`).join('')}
             </div>
-            <div class="bar-counter">
-              <strong>${String(S.scope.size).padStart(2, '0')}</strong>
-              <span>Scope Checks</span>
-            </div>
-            <div class="sm">
-              ${!d
-                ? 'Choose a <b>Workspace</b>, <b>Subfolder</b>, and <b>Document</b> above to begin.'
-                : !ok
-                  ? 'Please select at least <b>1 reference source</b> and <b>1 review scope item</b> in the right panel.'
-                  : `Ready to review <b>${d.n}</b> (${S.pol.size} policies, ${S.sop.size} SOPs, ${S.frm.size} forms, ${hasCl() ? '1 checklist' : 'no checklist'})`
-              }
-            </div>
-          </div>
-          <div class="acts">
-            <button type="button" class="secondary-button" data-a="reset">Reset</button>
-            <button type="button" class="primary-button" data-a="start" ${ok ? '' : 'disabled'}>Start Compliance Review →</button>
-          </div>`;
-      } else if (S.v === 'run') {
-        h = `
-          <div class="sm"><b>Review in progress...</b> This usually takes under a minute.</div>
-          <div class="acts"><button type="button" class="secondary-button" data-a="setup">Cancel Review</button></div>`;
-      } else if (S.v === 'result') {
-        h = `
-          <div class="sm"><b>Review complete</b> · 5 findings total, 2 items need attention</div>
-          <div class="acts">
-            <button type="button" class="secondary-button" data-a="setup">Edit Review Criteria</button>
-            <button type="button" class="secondary-button" data-a="noop">Export CSV / PDF</button>
-            <button type="button" class="primary-button" data-a="another">Review Another Document</button>
-          </div>`;
-      } else {
-        h = `
-          <div class="sm"><b>Review paused.</b> Your workspace and criteria selections are saved.</div>
-          <div class="acts">
-            <button type="button" class="secondary-button" data-a="another">Choose Another Document</button>
-            <button type="button" class="primary-button" data-a="setup">Update Review Criteria</button>
-          </div>`;
-      }
-      b.innerHTML = h;
-    }
-
-    /* =========================================================================
-       STATE 2, 3, 4 RENDERERS
-       ========================================================================= */
-    function rRun() {
-      const st = [
-        'Reading target document text',
-        `Checking ${S.pol.size} workspace policies`,
-        `Checking ${S.sop.size} workspace SOPs & ${S.frm.size} forms`,
-        hasCl() ? `Applying ${dc().c}` : 'Skipping document checklist (none selected)',
-        `Evaluating ${S.scope.size} review scope criteria`,
-        'Generating compliance findings report'
-      ];
-      let n = 0;
-      const draw = () => {
-        $('#run-v').innerHTML = `
-          <div class="card run">
-            <div class="sp" role="status" aria-label="Review in progress"></div>
-            <h2 class="primary-heading" style="font-size:22px">Reviewing ${dc().n}</h2>
-            <p class="sub">${path()}</p>
-            <div class="track"><i style="width:${(n / st.length) * 100}%"></i></div>
-            <ol class="steps">
-              ${st.map((x, i) => `<li class="${i < n ? 'done' : i === n ? 'act' : ''}">${ic(i < n ? 'check' : 'dot', 16)} ${x}</li>`).join('')}
-            </ol>
-          </div>`;
-      };
-      draw();
-      T = setInterval(() => {
-        n++;
-        if (n >= st.length) {
-          clearInterval(T);
-          return go('result');
-        }
-        draw();
-      }, 600);
-    }
-
-    function rRes() {
-      const d = dc();
-      const fs = ['all', 'warn', 'ok', 'info'];
-      const cnt = k => (k === 'all' ? F.length : F.filter(x => x[0] === k).length);
-
-      $('#ctx').innerHTML = `
-        <div class="tx">
-          <span class="nm" style="font-size:16px">${d.n}</span>
-          <span class="sub">${path()}</span>
+          </div>` : ''}
         </div>
-        <div class="row">
-          <span class="bd ${SB[d.s]}">${d.s}</span>
-          <span class="bd info">${d.type}</span>
-          ${hasCl() ? `<span class="bd pur">${d.c}</span>` : '<span class="bd neu">No checklist used</span>'}
-        </div>`;
+      </div>`
+    : '';
 
-      $('#ft').innerHTML = fs.map(k => `
-        <button type="button" role="tab" aria-selected="${S.f === k}" class="${S.f === k ? 'on' : ''}" data-a="f" data-i="${k}">
-          ${k === 'all' ? 'All' : FL[k]} (${cnt(k)})
-        </button>`).join('');
+  const optC = `<div class="opt ${S.mode === 'c' ? 'on' : ''}" data-a="mode" data-v="c" tabindex="0">
+      <span class="rd ${S.mode === 'c' ? 'on' : ''}"></span>
+      <div>
+        <div class="t1">${esc(v.c3Title)}</div>
+        <div class="t2">${esc(v.c3Desc)}</div>
+      </div>
+    </div>`;
 
-      $('#fl').innerHTML = F.filter(x => S.f === 'all' || x[0] === S.f).map(x => `
-        <div class="fr">
-          <span class="bd ${x[0]}">${ic(FI[x[0]], 12)} ${FL[x[0]]}</span>
-          <div class="tx">
-            <span class="nm">${x[1]}</span>
-            <span class="sub">${x[2]}</span>
+  return optA + optB + optC;
+}
+
+function howBodyHTML(twoCol) {
+  const n = picked().length;
+  const content = resultContentHTML();
+  const dest = `${esc(S.ws)} / ${esc(S.folder)}`;
+
+  if (twoCol) {
+    return `<div class="how-grid">
+      <div>
+        <p class="q">How should ${n === 1 ? 'it' : 'they'} be filed?</p>
+        <p class="qs">In <b>${dest}</b> <button type="button" class="link-btn" data-a="back">Change</button></p>
+        ${choicesHTML()}
+      </div>
+      <div class="how-preview-card">
+        <div class="how-preview-dest">
+          <div style="min-width:0">
+            <div class="dest-label">Destination folder</div>
+            <div class="dest-path">${dest}</div>
           </div>
-          <span class="ref">${x[3]}</span>
-        </div>`).join('');
-    }
+          <button type="button" class="link-btn" data-a="back">Change</button>
+        </div>
+        <div class="rl">What will happen</div>
+        ${content || `<div class="preview-empty">Choose an option on the left to preview how ${n === 1 ? 'this document' : 'these ' + n + ' documents'} will be filed.</div>`}
+      </div>
+    </div>`;
+  }
 
-    function rErr() {
-      const d = dc();
-      const R = [
-        ['The document has no readable text', 'It looks like an image-only scan without OCR. Upload a text-searchable PDF and try again.', 'Open Document', 'noop'],
-        ...(d.c ? [[`${d.c} couldn’t be loaded`, 'The attached checklist is temporarily unavailable. You can still run the review using only Workspace Policies and SOPs.', 'Continue Without Checklist', 'nocl']] : []),
-        ['Income Verification SOP is archived', 'One of the selected SOPs was archived in this workspace. Update your SOP dropdown selection.', 'Update Setup', 'setup']
-      ];
-      $('#error-v').innerHTML = `
-        <div class="card">
-          <div class="ehd">
-            <span class="eic">${ic('x', 24)}</span>
-            <div>
-              <h2 class="primary-heading">The compliance review couldn’t finish</h2>
-              <p class="sub">${d.n} · ${path()}</p>
-            </div>
-          </div>
-          ${R.map(r => `
-            <div class="mi">
-              <span class="wi">${ic('alert', 20)}</span>
-              <div class="tx">
-                <span class="nm">${r[0]}</span>
-                <span class="mt">${r[1]}</span>
-              </div>
-              <button type="button" class="secondary-button secondary-button--small" data-a="${r[3]}">${r[2]}</button>
-            </div>`).join('')}
-        </div>`;
-    }
+  return `<p class="q">How should ${n === 1 ? 'it' : 'they'} be filed?</p>
+    <p class="qs">In <b>${dest}</b> <button type="button" class="link-btn" data-a="back">Change</button></p>
+    ${choicesHTML()}
+    ${content ? `<div class="res-inline"><div class="rl">What will happen</div>${content}</div>` : ''}`;
+}
 
-    const H = {
-      setup: ['Compliance Assistant', 'Select a Workspace, Subfolder, and Document on the left, then use the dropdowns on the right to review against Policies, SOPs, Forms, and the Document Checklist.'],
-      run: ['Reviewing Document', 'Hang tight. We are comparing your selected document against the chosen workspace sources and checklist.'],
-      result: ['Review Results', 'Your compliance check is complete. Below are the findings, missing items that require attention, and source references.'],
-      error: ['Unable to Review', 'We couldn’t complete the compliance review with the current setup. Resolve the items below to retry.']
+function tablePopupInnerHTML() {
+  const u = unfiled(), a = awaiting(), f = filedDocs(), p = picked();
+  const sorted = sortDocs(S.docs);
+
+  const summaryBar = OPTS.guidance === 'calm'
+    ? `<div class="summary-bar">
+        <div class="summary-counts">
+          <span class="summary-dot d-rec"><i></i>${u.length} unfiled</span>
+          <span class="summary-sep">·</span>
+          <span class="summary-dot d-wait"><i></i>${a.length} awaiting</span>
+          <span class="summary-sep">·</span>
+          <span class="summary-dot d-fil"><i></i>${f.length} filed</span>
+        </div>
+        <div class="summary-actions">
+          ${u.length > 0 && p.length < u.length ? `<button type="button" class="link-btn" data-a="all">Select all unfiled (${u.length})</button>` : ''}
+          ${p.length > 0 ? `<button type="button" class="link-btn muted-link" data-a="clearSel">Clear selection</button>` : ''}
+        </div>
+      </div>`
+    : '';
+
+  const rows = sorted.map(d => {
+    const isUnfiled = d.status === 'received' && !d.filed;
+    const isAwait = d.status === 'awaiting';
+    const isJustFiled = S.justFiledIds.includes(d.id) && OPTS.ergo === 'enhanced';
+    const rowCls = [
+      d.tick && isUnfiled ? 'tk' : '',
+      isAwait ? 'row-await' : '',
+      isJustFiled ? 'just-filed' : ''
+    ].filter(Boolean).join(' ');
+
+    const stCls = isAwait ? 'wait' : (d.filed ? 'fil' : 'rec');
+    const stLabel = isAwait ? 'Awaiting' : (d.filed ? 'Filed' : 'Received');
+    const isOpening = S.openingId === d.id;
+    const isDl = S.downloadingId === d.id;
+
+    return `<tr class="${rowCls}">
+      <td class="cb-cell">${isUnfiled
+        ? `<button type="button" class="cb-hit" data-a="tick" data-id="${d.id}" aria-label="${d.tick ? 'Deselect' : 'Select'} ${esc(d.name)}"><span class="cbx ${d.tick ? 'on' : ''}"></span></button>`
+        : ''}</td>
+      <td class="doc-name-cell">
+        <div class="doc-name-wrap">
+          ${isAwait
+            ? `<span class="dn-plain">${esc(d.name)}</span>`
+            : `<a class="dn" href="#" data-a="view" data-id="${d.id}">${esc(d.name)}</a>`}
+          ${d.optional ? '<span class="opt-pill">Optional</span>' : ''}
+        </div>
+      </td>
+      <td><span class="st ${stCls}">${stLabel}</span></td>
+      <td style="white-space:nowrap">${esc(d.time)}</td>
+      <td class="loc-cell">${d.filed ? `<span class="loc-text" title="${esc(d.filed)}">${esc(d.filed)}</span>` : '<span class="loc-empty">—</span>'}</td>
+      <td style="white-space:nowrap">${isAwait
+        ? '<span class="not-sub">Not submitted yet</span>'
+        : `<button type="button" class="btn abtn" data-a="view" data-id="${d.id}" ${isOpening ? 'disabled' : ''}>${isOpening ? '<span class="spinner"></span>Opening…' : EYE + 'View'}</button>
+           <button type="button" class="btn abtn" data-a="download" data-id="${d.id}" ${isDl ? 'disabled' : ''}>${isDl ? '<span class="spinner"></span>Downloading…' : DLS + 'Download'}</button>`}</td>
+    </tr>`;
+  }).join('');
+
+  let foot;
+  if (!u.length) {
+    const msg = a.length > 0
+      ? `All received documents are filed. ${plural(a.length, 'document')} ${a.length === 1 ? 'is' : 'are'} still awaiting submission.`
+      : `All ${S.docs.length} documents are filed.`;
+    foot = `<span class="foot-note">${msg}</span>`;
+  } else if (!p.length) {
+    foot = `<span class="foot-note">Tick the documents you want to file.${OPTS.guidance === 'yellow' ? ` <a class="dn" href="#" data-a="all">Select ${u.length === 1 ? 'the unfiled document' : (u.length === 2 ? 'both' : 'all ' + u.length) + ' unfiled documents'}</a>` : ''}</span>
+      <button type="button" class="btn primary" disabled>File documents</button>`;
+  } else if (p.length < u.length) {
+    const rem = u.length - p.length;
+    if (OPTS.guidance === 'calm') {
+      foot = `<span class="foot-info">${p.length} of ${u.length} unfiled selected · <a class="dn" href="#" data-a="all">Select ${rem === 1 ? 'the other one' : 'the other ' + rem} too</a></span>
+        <button type="button" class="btn primary" data-a="file">File ${plural(p.length, 'document')}</button>`;
+    } else {
+      foot = `<span class="foot-warn">${plural(rem, 'other unfiled document')} ${rem === 1 ? 'is' : 'are'} not selected. <a class="dn" href="#" data-a="all">Select ${rem === 1 ? 'it' : 'them'} too</a></span>
+        <button type="button" class="btn primary" data-a="file">File ${plural(p.length, 'document')}</button>`;
+    }
+  } else {
+    foot = `<span class="foot-note">${p.length} of ${u.length} unfiled ${u.length === 1 ? 'document' : 'documents'} selected</span>
+      <button type="button" class="btn primary" data-a="file">File ${plural(p.length, 'document')}</button>`;
+  }
+
+  return `<div class="ph2">
+      <div>
+        <h2>Requested Documents · <em>Abdi Al</em></h2>
+        <p class="sub">Review what was submitted and file it into a workspace folder.</p>
+      </div>
+      <button type="button" class="xb" aria-label="Close">×</button>
+    </div>
+    ${summaryBar}
+    <div class="pb">
+      <table>
+        <thead><tr>
+          <th class="cb-cell">${u.length ? `<button type="button" class="cb-hit" data-a="allToggle" aria-label="Select or clear all unfiled documents"><span class="cbx ${u.length && p.length === u.length ? 'on' : ''}"></span></button>` : ''}</th>
+          <th>Document</th>
+          <th>Status</th>
+          <th>Submitted</th>
+          <th>Filed to</th>
+          <th>Actions</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="pf"><button type="button" class="btn">Close</button>${foot}</div>`;
+}
+
+function whereContentHTML() {
+  const n = picked().length;
+  return `<p class="q">Where should ${n === 1 ? 'this' : 'these'} go?</p>
+    <p class="qs">Choose the workspace, then the folder inside it.</p>
+    ${ddHTML('ws', 'Workspace', S.ws, 'Type or select a workspace', Object.keys(WS), false)}
+    ${ddHTML('folder', 'Folder', S.folder, S.ws ? 'Type or select a folder' : 'Choose a workspace first', S.ws ? WS[S.ws] : [], !S.ws)}`;
+}
+
+function renderPopupAndWizard() {
+  const n = picked().length;
+  const ready = (S.mode === 'a' && S.rec) || (S.mode === 'b' && S.main) || S.mode === 'c';
+  const isWhere = S.screen === 'where';
+  const isHow = S.screen === 'how';
+  const isInplace = OPTS.layout === 'inplace';
+  const isOverlay2 = OPTS.layout === 'overlay2col';
+
+  if (isInplace && (isWhere || isHow)) {
+    const fileLabel = S.filing ? `<span class="spinner"></span>Filing ${plural(n, 'document')}…` : `File ${plural(n, 'document')}`;
+    const footer = isWhere
+      ? `<button type="button" class="btn" data-a="cancel">Back to documents</button>
+         <button type="button" class="btn primary" style="margin-left:auto" data-a="next" ${S.ws && S.folder ? '' : 'disabled'}>Next</button>`
+      : `<button type="button" class="btn" data-a="back" ${S.filing ? 'disabled' : ''}>Back</button>
+         <button type="button" class="btn primary" style="margin-left:auto" data-a="doFile" ${ready && !S.filing ? '' : 'disabled'}>${fileLabel}</button>`;
+    return `<div class="dim"></div>
+      <div class="pop">
+        <div class="inplace-head">
+          <h2>File ${plural(n, 'document')}</h2>
+          <button type="button" class="xb" data-a="cancel" aria-label="Close wizard">×</button>
+        </div>
+        ${stepsHTML(isWhere ? 1 : 2)}
+        ${filingStripHTML()}
+        <div class="inplace-body ${isWhere ? 'where-wrap' : ''}">
+          ${isWhere ? whereContentHTML() : howBodyHTML(true)}
+        </div>
+        <div class="pf">${footer}</div>
+      </div>`;
+  }
+
+  // Popup stays visible behind overlay modal
+  let html = `<div class="dim"></div><div class="pop">${tablePopupInnerHTML()}</div>`;
+  if (isWhere || isHow) {
+    const dimAttr = OPTS.ergo === 'compact' ? 'data-a="cancel"' : '';
+    const wzCls = isWhere ? 'wz wz-where' : (isOverlay2 ? 'wz wz-wide' : 'wz');
+    const fileLabel = S.filing ? `<span class="spinner"></span>Filing ${plural(n, 'document')}…` : `File ${plural(n, 'document')}`;
+    const footer = isWhere
+      ? `<button type="button" class="btn" data-a="cancel">Cancel</button>
+         <button type="button" class="btn primary" style="margin-left:auto" data-a="next" ${S.ws && S.folder ? '' : 'disabled'}>Next</button>`
+      : `<button type="button" class="btn" data-a="back" ${S.filing ? 'disabled' : ''}>Back</button>
+         <button type="button" class="btn primary" style="margin-left:auto" data-a="doFile" ${ready && !S.filing ? '' : 'disabled'}>${fileLabel}</button>`;
+    html += `<div class="dim2" ${dimAttr}></div>
+      <div class="${wzCls}" role="dialog" aria-modal="true" aria-label="File ${plural(n, 'document')}">
+        <div class="wh">
+          <h3>File ${plural(n, 'document')}</h3>
+          <button type="button" class="xb" data-a="cancel" aria-label="Cancel">×</button>
+        </div>
+        ${stepsHTML(isWhere ? 1 : 2)}
+        ${filingStripHTML()}
+        <div class="wb ${isWhere ? 'wb-visible' : ''}">
+          ${isWhere ? whereContentHTML() : howBodyHTML(isOverlay2)}
+        </div>
+        <div class="wf">${footer}</div>
+      </div>`;
+  }
+  return html;
+}
+
+function previewHTML() {
+  const d = S.docs.find(x => x.id === S.preview);
+  if (!d) return '';
+  return `<div class="dim2" style="z-index:19" data-a="closePv"></div>
+    <div class="pv" role="dialog" aria-modal="true" aria-label="${esc(d.name)}">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <h3 style="margin:0;font-size:17px;font-weight:600;color:var(--text)">${esc(d.name)}</h3>
+        <button type="button" class="xb" data-a="closePv" aria-label="Close preview">×</button>
+      </div>
+      <div class="page">Document preview (the existing Tikler viewer opens here)</div>
+    </div>`;
+}
+
+function renderStage() {
+  let h = `<div class="nav">
+      <div class="logo"><img src="${LOGO}" alt="">tikler</div>
+      <div class="tabs">${['Knowledge Hub','Workspaces','Calendar','Task Manager','Archives','Requests','Activity','Admin Settings'].map(t => `<span class="tab ${t === 'Requests' ? 'active' : ''}">${t}</span>`).join('')}</div>
+    </div>
+    <div class="bgp">Requests › Rent Change</div>`;
+  h += renderPopupAndWizard();
+  if (S.preview) h += previewHTML();
+  if (S.toast) {
+    h += `<div class="toast" role="status">
+      ${OPTS.ergo === 'enhanced' ? CHECK : ''}
+      <span>${S.toast}</span>
+      <button type="button" class="toast-x" data-a="closeToast" aria-label="Dismiss notification">×</button>
+    </div>`;
+  }
+  document.getElementById('stage').innerHTML = h;
+
+  const ddin = document.getElementById('ddin');
+  if (ddin) {
+    ddin.focus();
+    ddin.setSelectionRange(ddin.value.length, ddin.value.length);
+    ddin.oninput = e => {
+      S.filter = e.target.value;
+      renderStage();
     };
-
-    function go(v) {
-      clearInterval(T);
-      if (v !== 'setup' && S.doc == null) {
-        S.ws = 'h';
-        S.sf = 0;
-        S.doc = 0;
+  }
+  const recin = document.getElementById('recin');
+  if (recin) {
+    recin.oninput = e => {
+      const pos = e.target.selectionStart;
+      S.recFilter = e.target.value;
+      renderStage();
+      const next = document.getElementById('recin');
+      if (next) {
+        next.focus();
+        next.setSelectionRange(pos, pos);
       }
-      S.v = v;
-      S.openDd = null;
-      ['setup', 'run', 'result', 'error'].forEach(x => {
-        $('#' + x + '-v').hidden = x !== v;
-      });
-      document.querySelectorAll('.state-switcher__btn').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-      $('#t').textContent = H[v][0];
-      $('#d').textContent = H[v][1];
-      ({ setup: rS, run: rRun, result: rRes, error: rErr })[v]();
-      rBar();
-      scrollTo(0, 0);
+    };
+  }
+}
+
+function optCard(group, val, cur, title, desc, rec) {
+  return `<button type="button" class="opt-card ${cur === val ? 'on' : ''}" data-opt="${group}" data-val="${val}">
+    <span class="dot"></span>
+    <div>
+      <div class="opt-card-t">${title}${rec ? '<span class="rec-tag">Recommended</span>' : ''}</div>
+      <div class="opt-card-d">${desc}</div>
+    </div>
+  </button>`;
+}
+
+function liveNoteText() {
+  const layoutDesc = {
+    inplace: 'In-place inside popup (no modal-on-modal stacking). Step 2 keeps the preview sticky on the right.',
+    overlay2col: 'Centered overlay modal widened on Step 2 so the live tree stays visible beside the choices.',
+    overlay1col: 'Original 580px single-column overlay from index.html. Try the 125% laptop height toggle on Step 2!'
+  }[OPTS.layout];
+  const vocabDesc = OPTS.vocab === 'doc'
+    ? 'Matches Tikler Workspaces ("document / supporting document").'
+    : 'Uses "record" wording from index.html.';
+  const guidanceDesc = OPTS.guidance === 'calm'
+    ? 'Top summary bar + calm info-blue reminder when partially selected.'
+    : 'Footer-only controls + yellow warning pill from index.html.';
+  const ergoDesc = OPTS.ergo === 'enhanced'
+    ? 'WCAG AA contrast, sentence-case labels, 20px checkboxes, "Filing:" summary strip, searchable 12-doc list, and green post-filing row highlight.'
+    : 'Closer to index.html: lighter grey hints, uppercase labels, 18px checkboxes, no summary strip, flat unsearchable list.';
+  return `<b>Active configuration</b>
+    1. ${layoutDesc}<br>
+    2. ${vocabDesc}<br>
+    3. ${guidanceDesc}<br>
+    4. ${ergoDesc}`;
+}
+
+function renderControls() {
+  const isRec = OPTS.layout === 'inplace' && OPTS.vocab === 'doc' && OPTS.guidance === 'calm' && OPTS.ergo === 'enhanced';
+  const isOrig = OPTS.layout === 'overlay1col' && OPTS.vocab === 'record' && OPTS.guidance === 'yellow' && OPTS.ergo === 'compact';
+  document.querySelectorAll('.preset-btn').forEach(b => {
+    b.classList.toggle('active', (b.dataset.preset === 'recommended' && isRec) || (b.dataset.preset === 'original' && isOrig));
+  });
+
+  document.getElementById('cbody').innerHTML = `
+    <div class="grp">
+      <div class="grp-title">Option 1 · Wizard layout</div>
+      ${optCard('layout', 'inplace', OPTS.layout, 'In-place + 2-col Step 2', 'Replaces popup body (no stacked modal); preview stays sticky on right.', true)}
+      ${optCard('layout', 'overlay2col', OPTS.layout, 'Overlay modal + 2-col Step 2', 'Keeps floating modal over popup, widened on Step 2 so preview never drops below fold.', false)}
+      ${optCard('layout', 'overlay1col', OPTS.layout, 'Original single-column overlay', '580px modal from index.html with inline preview below choices.', false)}
+    </div>
+
+    <div class="grp">
+      <div class="grp-title">Option 2 · Step 2 vocabulary</div>
+      ${optCard('vocab', 'doc', OPTS.vocab, 'Document / Supporting document', 'Matches Tikler Workspaces tab ("Attach to an existing document").', true)}
+      ${optCard('vocab', 'record', OPTS.vocab, 'Record (from index.html)', 'Uses "Add to a record" and "one new record".', false)}
+    </div>
+
+    <div class="grp">
+      <div class="grp-title">Option 3 · Selection guidance & tone</div>
+      ${optCard('guidance', 'calm', OPTS.guidance, 'Top summary bar + calm info-blue', 'Shows unfiled/awaiting/filed counts above table; soft blue partial-selection note.', true)}
+      ${optCard('guidance', 'yellow', OPTS.guidance, 'Footer-only + yellow warning', 'Matches index.html with a yellow warning pill when partially selected.', false)}
+    </div>
+
+    <div class="grp">
+      <div class="grp-title">Option 4 · 40–50 readability & memory</div>
+      ${optCard('ergo', 'enhanced', OPTS.ergo, 'Enhanced 40–50 ergonomics', 'Higher contrast, larger targets, "Filing:" memory strip, searchable folder list, green row highlight.', true)}
+      ${optCard('ergo', 'compact', OPTS.ergo, 'Compact (closer to index.html)', 'Smaller uppercase labels, lighter hints, unsearchable flat list, no memory strip.', false)}
+    </div>
+
+    <div class="grp">
+      <div class="grp-title">Test scenarios</div>
+      <div class="scn-grid">
+        ${Object.entries(SCENARIOS).map(([k, sc]) =>
+          `<button type="button" class="scn-btn ${S.scenario === k ? 'active' : ''}" data-scn="${k}">${esc(sc.label)}</button>`
+        ).join('')}
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="grp-title">Viewport check</div>
+      <button type="button" class="vp-toggle ${OPTS.simLaptop ? 'on' : ''}" data-a="toggleLaptop">
+        <span class="vp-box">${OPTS.simLaptop ? '✓' : ''}</span>
+        Simulate 125% laptop screen (680px height)
+      </button>
+    </div>
+
+    <div class="live-note">${liveNoteText()}</div>
+  `;
+}
+
+function render() {
+  renderStage();
+  renderControls();
+}
+
+/* ---------- stage events ---------- */
+document.getElementById('stage').addEventListener('click', e => {
+  if (e.target.closest('#ddin') || e.target.closest('#recin')) {
+    return;
+  }
+  const el = e.target.closest('[data-a]');
+  if (!el) {
+    if (S.open && !e.target.closest('.dd')) {
+      S.open = null;
+      S.filter = '';
+      renderStage();
     }
+    return;
+  }
+  if (el.tagName === 'A') e.preventDefault();
+  const a = el.dataset.a;
+  const v = el.dataset.v;
 
-    function ask(t) {
-      t = t.trim();
-      if (!t) return;
-      const m = $('#msgs');
-      m.insertAdjacentHTML('beforeend', `<div class="m u">${t.replace(/[<&]/g, c => (c === '<' ? '&lt;' : '&amp;'))}</div>`);
-      m.scrollTop = m.scrollHeight;
-      setTimeout(() => {
-        m.insertAdjacentHTML('beforeend', `<div class="m">${CA[t] || 'Based on the selected policies and checklist, please verify the two items marked Needs Attention first.'}</div>`);
-        m.scrollTop = m.scrollHeight;
-      }, 450);
+  if (a === 'tick') {
+    const d = S.docs.find(x => x.id === el.dataset.id);
+    if (d) d.tick = !d.tick;
+    S.justFiledIds = [];
+  } else if (a === 'all') {
+    unfiled().forEach(d => d.tick = true);
+    S.justFiledIds = [];
+  } else if (a === 'clearSel') {
+    S.docs.forEach(d => d.tick = false);
+  } else if (a === 'allToggle') {
+    const u = unfiled(), on = picked().length === u.length;
+    u.forEach(d => d.tick = !on);
+    S.justFiledIds = [];
+  } else if (a === 'view') {
+    const id = el.dataset.id;
+    if (S.openingId) return;
+    S.openingId = id;
+    renderStage();
+    setTimeout(() => {
+      S.openingId = null;
+      S.preview = id;
+      renderStage();
+    }, 220);
+    return;
+  } else if (a === 'closePv') {
+    S.preview = null;
+  } else if (a === 'download') {
+    const id = el.dataset.id;
+    if (S.downloadingId) return;
+    S.downloadingId = id;
+    renderStage();
+    setTimeout(() => {
+      S.downloadingId = null;
+      showToast('Download started');
+    }, 250);
+    return;
+  } else if (a === 'closeToast') {
+    clearTimeout(toastTimer);
+    S.toast = null;
+  } else if (a === 'file') {
+    S.screen = 'where';
+    S.open = null;
+    S.filter = '';
+    S.mode = null;
+    S.rec = null;
+    S.main = null;
+    S.recFilter = '';
+    S.stripExpanded = false;
+  } else if (a === 'cancel') {
+    if (S.filing) return;
+    S.screen = 'popup';
+    S.open = null;
+    S.filter = '';
+  } else if (a === 'stripToggle') {
+    S.stripExpanded = !S.stripExpanded;
+  } else if (a === 'open') {
+    const k = el.dataset.k;
+    S.open = S.open === k ? null : k;
+    S.filter = '';
+  } else if (a === 'clearDd') {
+    e.stopPropagation();
+    const k = el.dataset.k;
+    if (k === 'ws') {
+      S.ws = null;
+      S.folder = null;
+    } else {
+      S.folder = null;
     }
-
-    /* =========================================================================
-       EVENT DELEGATION (Dropdowns, Checkboxes, Navigation)
-       ========================================================================= */
-    document.addEventListener('click', e => {
-      // Close profile menu if click outside
-      const profileBtn = $('#profileBtn');
-      const profileMenu = $('#profileMenu');
-      if (profileBtn && profileMenu) {
-        if (profileBtn.contains(e.target)) {
-          profileMenu.classList.toggle('show');
-        } else if (!profileMenu.contains(e.target)) {
-          profileMenu.classList.remove('show');
-        }
-      }
-
-      // Close open dropdown if clicking outside field-block
-      if (S.openDd && !e.target.closest('.field-block')) {
-        S.openDd = null;
-        rPanel();
-      }
-
-      const t = e.target.closest('[data-a],[data-v],[data-q]');
-      if (!t || t.tagName === 'INPUT') return;
-      const { a, i, k, v, q } = t.dataset;
-
-      if (v) return go(v);
-      if (q != null) return ask(CQ[q]);
-
-      if (a === 'toggle-multi') {
-        S.multiWs = !S.multiWs;
-        if (!S.multiWs) S.wsList = [S.ws || 'h'];
-        $('#wsBadge').textContent = S.multiWs ? `${S.wsList.length} Workspaces Selected` : '1 Workspace Mode';
-        return rS(), rBar();
-      }
-
-      if (a === 'w') {
-        if (S.multiWs) {
-          if (S.wsList.includes(i)) {
-            if (S.wsList.length > 1) S.wsList = S.wsList.filter(x => x !== i);
-          } else {
-            S.wsList.push(i);
-          }
-          S.ws = i;
-          $('#wsBadge').textContent = `${S.wsList.length} Workspaces Selected`;
-        } else {
-          S.ws = i;
-          S.wsList = [i];
-        }
-        ['pol', 'sop', 'frm'].forEach(x => (S[x] = new Set(ws()[x])));
-        S.sf = 0;
-        S.doc = 0;
-        S.openDd = null;
-        clr(1);
-        return rS(), rBar();
-      }
-
-      if (a === 's') {
-        S.sf = +i;
-        S.doc = 0;
-        S.openDd = null;
-        clr(2);
-        return rS(), rBar();
-      }
-
-      if (a === 'd') {
-        S.doc = +i;
-        S.cl = true;
-        S.openDd = null;
-        return rS(), rBar();
-      }
-
-      if (a === 'dd-toggle') {
-        S.openDd = S.openDd === k ? null : k;
-        return rPanel();
-      }
-
-      if (a === 'dd-close') {
-        S.openDd = null;
-        return rPanel();
-      }
-
-      if (a === 'dd-all') {
-        const list = k === 'scope' ? SC : ws()[k];
-        S[k] = new Set(list);
-        return rPanel(), rBar();
-      }
-
-      if (a === 'dd-none') {
-        S[k] = new Set();
-        return rPanel(), rBar();
-      }
-
-      if (a === 'f') {
-        S.f = i;
-        return rRes();
-      }
-
-      if (a === 'reset') {
-        S = init();
-        clr(0);
-        return go('setup');
-      }
-
-      if (a === 'start') return go('run');
-      if (a === 'setup') return go('setup');
-      if (a === 'another') {
-        S.doc = null;
-        return go('setup');
-      }
-      if (a === 'nocl') {
-        S.cl = false;
-        return go('run');
-      }
-      if (a === 'send') {
-        ask($('#qi').value);
-        $('#qi').value = '';
-      }
-    });
-
-    document.addEventListener('change', e => {
-      const t = e.target;
-      const { a, k, i } = t.dataset;
-      if (a === 'dd-check') {
-        const list = k === 'scope' ? SC : ws()[k];
-        const val = list[i];
-        t.checked ? S[k].add(val) : S[k].delete(val);
-      } else if (a === 'cl') {
-        S.cl = t.checked;
+    S.open = null;
+    S.filter = '';
+  } else if (a === 'pick') {
+    const k = el.dataset.k;
+    if (k === 'ws') {
+      if (S.ws !== v) S.folder = null;
+      S.ws = v;
+    } else {
+      S.folder = v;
+    }
+    S.open = null;
+    S.filter = '';
+  } else if (a === 'next') {
+    if (!S.ws || !S.folder) return;
+    S.screen = 'how';
+    S.mode = null;
+    S.rec = null;
+    S.main = null;
+    S.recFilter = '';
+    S.open = null;
+  } else if (a === 'back') {
+    if (S.filing) return;
+    S.screen = 'where';
+    S.open = null;
+  } else if (a === 'mode') {
+    if (S.mode !== v) {
+      S.mode = v;
+      S.rec = null;
+      S.main = null;
+      S.recFilter = '';
+    }
+  } else if (a === 'rec') {
+    e.stopPropagation();
+    S.mode = 'a';
+    S.rec = v;
+  } else if (a === 'main') {
+    e.stopPropagation();
+    S.mode = 'b';
+    S.main = v;
+  } else if (a === 'doFile') {
+    if (S.filing) return;
+    S.filing = true;
+    renderStage();
+    setTimeout(() => {
+      const p = picked();
+      const loc = S.ws + ' / ' + S.folder;
+      let msg;
+      if (S.mode === 'a') {
+        p.forEach(d => { d.filed = loc + ' › ' + S.rec; d.status = 'filed'; d.tick = false; });
+        msg = `${plural(p.length, 'document')} filed to ${esc(S.rec)}`;
+      } else if (S.mode === 'b') {
+        const m = p.find(d => d.id === S.main) || p[0];
+        p.forEach(d => { d.filed = loc + (d === m ? '' : ' › ' + m.name); d.status = 'filed'; d.tick = false; });
+        msg = `${plural(p.length, 'document')} filed together in ${esc(loc)}`;
       } else {
-        return;
+        p.forEach(d => { d.filed = loc; d.status = 'filed'; d.tick = false; });
+        msg = `${plural(p.length, 'document')} filed to ${esc(loc)}`;
       }
-      rPanel();
-      rBar();
-    });
+      S.justFiledIds = p.map(d => d.id);
+      S.filing = false;
+      S.screen = 'popup';
+      clearTimeout(highlightTimer);
+      highlightTimer = setTimeout(() => {
+        S.justFiledIds = [];
+        renderStage();
+      }, 3700);
+      showToast(msg);
+      renderControls();
+    }, 450);
+    return;
+  }
 
-    $('#qi').addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        ask(e.target.value);
-        e.target.value = '';
-      }
-    });
+  renderStage();
+  renderControls();
+});
 
-    $('#cq').innerHTML = CQ.map((x, i) => `<button type="button" class="q-chip" data-q="${i}">${x}</button>`).join('');
+/* ---------- control panel events ---------- */
+document.querySelector('.controls').addEventListener('click', e => {
+  const preset = e.target.closest('[data-preset]');
+  if (preset) {
+    if (preset.dataset.preset === 'recommended') {
+      OPTS = { ...OPTS, layout: 'inplace', vocab: 'doc', guidance: 'calm', ergo: 'enhanced' };
+    } else {
+      OPTS = { ...OPTS, layout: 'overlay1col', vocab: 'record', guidance: 'yellow', ergo: 'compact' };
+    }
+    applyBodyClasses();
+    render();
+    return;
+  }
+  const opt = e.target.closest('[data-opt]');
+  if (opt) {
+    OPTS[opt.dataset.opt] = opt.dataset.val;
+    applyBodyClasses();
+    render();
+    return;
+  }
+  const scn = e.target.closest('[data-scn]');
+  if (scn) {
+    loadScenario(scn.dataset.scn);
+    return;
+  }
+  const vp = e.target.closest('[data-a="toggleLaptop"]');
+  if (vp) {
+    OPTS.simLaptop = !OPTS.simLaptop;
+    applyBodyClasses();
+    render();
+  }
+});
 
-    [
-      ['#i3', 'back', 20],
-      ['#i4', 'mic', 20],
-      ['#i5', 'send', 20],
-      ['#s0', 'search', 16],
-      ['#s1', 'search', 16],
-      ['#s2', 'search', 16],
-      ['#w1', 'alert', 20],
-      ['#w2', 'alert', 20]
-    ].forEach(([s, n, z]) => {
-      const el = $(s);
-      if (el) el.innerHTML = ic(n, z);
-    });
+document.getElementById('reset').addEventListener('click', () => {
+  loadScenario(S.scenario || 'mix');
+});
 
-    go('setup');
-  </script>
+/* ---------- keyboard Escape closes topmost layer ---------- */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (S.open) {
+      S.open = null;
+      S.filter = '';
+      renderStage();
+    } else if (S.preview) {
+      S.preview = null;
+      renderStage();
+    } else if ((S.screen === 'where' || S.screen === 'how') && !S.filing) {
+      S.screen = 'popup';
+      renderStage();
+    }
+  }
+});
+
+loadScenario('mix');
+</script>
 </body>
 </html>
